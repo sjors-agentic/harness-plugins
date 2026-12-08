@@ -36,6 +36,19 @@ pi-lens keeps `ast_grep_*` tools inactive until `pi_lens_activate_tools` runs; t
 - `scripts/build.ts` generates the copy from `mechanic.pi.md`.
 - The remote-workers launch gate picks between the two names.
 
+## Launching
+
+Set the model on every launch; a mechanical edit suits a cheap model. Pick the launcher by the shape of the work:
+
+| Work | Pi (pi-subagents) | Kiro Crew |
+|---|---|---|
+| One edit | one child | `spawn_run` with `task` and `model` |
+| Independent edits in parallel | parallel children | `spawn_run` with `tasks[]`, a `model` per task |
+| Phases with reruns (edit, check, fix) | a workflow | `workflow_run` |
+| Edit on a remote host | `machine` set, `mechanic-remote` | `session_create` with `crew` and `work_item`, from the owner's conductor only |
+
+Kiro Crew does not load these Pi agent files. Put the agent's rules and the `VERDICT` reply format in the task text.
+
 ## Install
 Install the Pi package from npm:
 
