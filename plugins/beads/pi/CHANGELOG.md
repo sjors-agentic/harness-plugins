@@ -1,3 +1,9 @@
+## beads [2.9.0](https://github.com/srobroek/harness-plugins/compare/beads--v2.8.1...beads--v2.9.0) (2026-12-12)
+
+### Features
+
+* **beads:** let a user setting skip the beads_slice confirmation ([91fdf4b](https://github.com/srobroek/harness-plugins/commit/91fdf4bc5b8f4bfd350deb0d0524fef81ab46fdc))
+
 ## beads [2.8.1](https://github.com/srobroek/harness-plugins/compare/beads--v2.8.0...beads--v2.8.1) (2026-12-10)
 
 ### Bug Fixes
