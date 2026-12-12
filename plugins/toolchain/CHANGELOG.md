@@ -1,3 +1,5 @@
+## toolchain [0.15.1](https://github.com/srobroek/harness-plugins/compare/toolchain--v0.15.0...toolchain--v0.15.1) (2026-12-12)
+
 ## toolchain [0.15.0](https://github.com/srobroek/harness-plugins/compare/toolchain--v0.14.0...toolchain--v0.15.0) (2026-12-10)
 
 ### Features
