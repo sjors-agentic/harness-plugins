@@ -4,6 +4,7 @@
 import { realpathSync as realpathSync5 } from "fs";
 import { dirname as dirname8, isAbsolute as isAbsolute7, join as join11, relative as relative2, resolve as resolve9 } from "path";
 import { fileURLToPath as fileURLToPath3 } from "url";
+import { getAgentDir } from "@earendil-works/pi-coding-agent";
 
 // lib/src/bd-embedded-write-lock.ts
 import { spawnSync as spawnSync2 } from "child_process";
@@ -3676,6 +3677,37 @@ function headerView(value) {
   return typeof header.parentSession === "string" && header.parentSession !== "" ? { id: header.id, parentSession: header.parentSession } : { id: header.id };
 }
 
+// lib/src/pi-settings.ts
+import { readFileSync as readFileSync2 } from "fs";
+var PI_SETTINGS_FILE = "settings.json";
+var isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+function loadPiPluginSettings(path, plugin, fallback) {
+  const unusable = (problem) => ({ options: {}, warning: `${plugin}: ${problem}; ${fallback}.` });
+  const unread = `so its "${plugin}" key was not read`;
+  let text;
+  try {
+    text = readFileSync2(path, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT")
+      return { options: {} };
+    return unusable(`${path} could not be read, ${unread}`);
+  }
+  let settings;
+  try {
+    settings = JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch {
+    return unusable(`${path} is not valid JSON, ${unread}`);
+  }
+  if (!isObject(settings))
+    return unusable(`${path} is not a JSON object, ${unread}`);
+  const value = settings[plugin];
+  if (value === undefined)
+    return { options: {} };
+  if (!isObject(value))
+    return unusable(`the "${plugin}" key in ${path} is not an object`);
+  return { options: value };
+}
+
 // plugins/beads/pi-src/beads.ts
 import { Type } from "typebox";
 
@@ -4046,7 +4078,7 @@ import { dirname as dirname4, join as join5, resolve as resolve6 } from "path";
 import { fileURLToPath } from "url";
 
 // lib/src/formulas.ts
-import { accessSync, constants as constants3, copyFileSync, lstatSync as lstatSync4, mkdirSync, readFileSync as readFileSync2, statSync as statSync5 } from "fs";
+import { accessSync, constants as constants3, copyFileSync, lstatSync as lstatSync4, mkdirSync, readFileSync as readFileSync3, statSync as statSync5 } from "fs";
 import { isAbsolute as isAbsolute4, join as join4, resolve as resolve5 } from "path";
 function describeFormulaFailure(failure) {
   const paths = failure.paths.join(", ");
@@ -4184,13 +4216,13 @@ function installFormulas(options) {
     if (st) {
       let shipped;
       try {
-        shipped = readFileSync2(src);
+        shipped = readFileSync3(src);
       } catch (error) {
         return fail({ kind: "source-unreadable", paths: [src], code: errorCode(error) });
       }
       let installed;
       try {
-        installed = readFileSync2(dest);
+        installed = readFileSync3(dest);
       } catch (error) {
         return fail({ kind: "destination-unreadable", paths: [dest], code: errorCode(error) });
       }
@@ -4789,7 +4821,7 @@ async function bdCreateSliceAdvisory(command, env, options) {
 
 // plugins/beads/opencode/src/binary-hooks.ts
 import { spawnSync as spawnSync3 } from "child_process";
-import { closeSync as closeSync4, existsSync as existsSync3, openSync as openSync4, readdirSync as readdirSync2, readFileSync as readFileSync3, readSync as readSync3, realpathSync as realpathSync4, statSync as statSync6 } from "fs";
+import { closeSync as closeSync4, existsSync as existsSync3, openSync as openSync4, readdirSync as readdirSync2, readFileSync as readFileSync4, readSync as readSync3, realpathSync as realpathSync4, statSync as statSync6 } from "fs";
 import { isAbsolute as isAbsolute5, join as join7, resolve as resolve7, sep } from "path";
 var BINARY_MAGICS = [
   [254, 237, 250, 206],
@@ -6549,6 +6581,10 @@ async function keptAlive(task) {
     clearInterval(timer);
   }
 }
+function sliceConfirmSetting(path) {
+  const loaded = loadPiPluginSettings(path, "beads", "beads_slice keeps asking");
+  return { confirm: loaded.options.sliceConfirm !== false, warning: loaded.warning };
+}
 var BEADS_PI_TOOLS = ["beads_preflight", OVERVIEW_TOOL, FORMULAS_TOOL, SLICE_TOOL];
 function isInside(file, directory) {
   const real = (path) => {
@@ -6806,12 +6842,18 @@ function setupBeadsPi(pi, deps = {}) {
     prepareLoadout: hideWithoutStore,
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       const env = actorEnvironment(pinnedEnvironment(ctx.cwd, baseEnv(), cachedPinFor), identityOf(ctx).actor);
-      const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, sliceAuthorizer(ctx)));
+      const setting = sliceConfirmSetting((deps.settingsPath ?? (() => join11(getAgentDir(), PI_SETTINGS_FILE)))());
+      if (setting.warning !== undefined && ctx.hasUI)
+        ctx.ui.notify(setting.warning, "warning");
+      const authorize = setting.confirm ? sliceAuthorizer(ctx) : undefined;
+      const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, authorize));
+      const warned = setting.warning !== undefined && !ctx.hasUI ? `${setting.warning}
+${outcome.content}` : outcome.content;
       const readinessOnly = outcome.metadata.readiness !== undefined && params.tag === undefined;
       const unapproved = outcome.metadata.planned !== undefined;
       if (!outcome.metadata.ok && !readinessOnly && !unapproved)
-        throw new Error(outcome.content);
-      return { content: [{ type: "text", text: outcome.content }], details: outcome.metadata };
+        throw new Error(warned);
+      return { content: [{ type: "text", text: warned }], details: outcome.metadata };
     }
   });
 }
@@ -6832,5 +6874,6 @@ export {
   beads_default as default,
   keptAlive,
   setupBeadsPi,
-  sliceAuthorizer
+  sliceAuthorizer,
+  sliceConfirmSetting
 };

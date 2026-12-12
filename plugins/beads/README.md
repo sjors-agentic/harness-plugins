@@ -396,7 +396,7 @@ OpenCode and pi, works on such a ledger and refuses any other:
   and moves its edge between cut beads, one write at a time.
 - `move` refuses a slice later than the bead's epic. With `raiseEpic`, it moves the epic first.
 - `move` refuses a slice whose cut is closed: that slice is released.
-- `move` asks once for every bead it changes, the epic and the cut beads included. It reads
+- `move` asks once for every bead it changes, the epic and the cut beads included. On pi, `"beads": {"sliceConfirm": false}` in the user settings skips this dialog (see "Pi settings"). It reads
   the ledger again after approval, under the embedded write lock that it holds until the last
   write, and writes nothing when the plan changed.
 - When a write fails, `move` stops. It names the bead whose write failed and returns the
@@ -414,7 +414,7 @@ OpenCode and pi, works on such a ledger and refuses any other:
 
 The tool runs `bd` with the session's store pin and actor, under the embedded write lock.
 OpenCode asks its `beads_slice` permission before a write. Pi asks the user to confirm and
-lists every bead and command; a Pi session with no UI gets the planned commands and no write. The `release-slices` check of the
+lists every bead and command; a Pi session with no UI gets the planned commands and no write, unless the user settings set `"beads": {"sliceConfirm": false}` (see "Pi settings"). The `release-slices` check of the
 `beads-guide` skill's `preflight.py` runs the same rules on every host, Claude Code included.
 
 ## Ledger overview
@@ -481,6 +481,24 @@ Switches: `binary-git-hooks`, `bd-actor-gate`, `bd-create-slice-advisory`,
 follows it), `beads-claim-release`, `bd-lease-heartbeat`, `beads-session-advisories`,
 `beads-skills`. The lifecycle and the heartbeat read the claims that
 `beads-claim-tracking` records.
+
+### Pi settings
+
+On pi, the `beads` key of the user settings file `~/.pi/agent/settings.json` holds:
+
+```json
+{ "beads": { "sliceConfirm": false } }
+```
+
+- `sliceConfirm` (default `true`): `beads_slice` asks the user before a `move` or `cut` write. With
+  `false`, it skips the dialog and writes. This is for an unattended run, which cannot answer the
+  dialog. It applies in a session without a UI too, as `"delivery": {"confirm": false}` does. With the
+  default, a session without a UI refuses the write and returns the planned commands. The re-check of
+  the blockers after approval, every refusal and the embedded write lock stay as they are.
+- Only the user file is read. A project's `.pi/settings.json` cannot turn the dialog off, because
+  repository content must not loosen a gate. This matches `delivery`.
+- Only an explicit `false` turns it off. An unreadable file or a bad `beads` key warns and keeps asking.
+- OpenCode keeps its `beads_slice` permission ask, and Claude Code is unchanged.
 
 ### Busy-ledger wait
 
