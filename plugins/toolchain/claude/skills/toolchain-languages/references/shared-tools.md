@@ -29,7 +29,7 @@ version you used. `Family` marks a tool with one binding per language, listed in
 | clusterfuzzlite | ClusterFuzzLite | fuzz, fuzz-continuous | >= v1 · 2026-02-12 · maintenance | bounded-pr + scheduled | oss-fuzz |
 | semgrep | Semgrep CE | sast | >= 1.185.0 · 2026-11-10 · active | every-pr | codeql |
 | opengrep | Opengrep | sast | >= 2.0.0 · 2026-11-13 · active | every-pr | codeql |
-| codeql | CodeQL CLI | sast | >= 2.27.4 · 2026-11-02 · active | every-pr + scheduled | semgrep, opengrep |
+| codeql | CodeQL CLI | sast | >= 2.27.4 · 2026-11-02 · active | weekly schedule; trigger policy in `delivery-git-workflow` | semgrep, opengrep |
 | lizard | Lizard | complexity | >= 1.26.0 · 2026-11-10 · active | every-pr | - |
 | jscpd | jscpd | duplication | >= 5.4.3 · 2026-11-08 · active | every-pr | - |
 | gitleaks | Gitleaks | sast | >= 8.30.1 · 2026-03-21 · active | every-pr | - |

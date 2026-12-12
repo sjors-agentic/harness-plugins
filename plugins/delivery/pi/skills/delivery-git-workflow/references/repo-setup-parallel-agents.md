@@ -1,6 +1,6 @@
 # Repository setup for parallel agents (GitHub)
 
-When you create or review a repository's CI, branch protection or landing flow, use this standard. It applies when two or more agents land PRs into one repository at the same time. Workflow structure, action pinning and the `ci-gate` job are in the `ci-github-actions` skill. Release tooling is in `trunk-dev-release-setup`.
+When you create or review a repository's CI, branch protection or landing flow, use this standard. It applies to every GitHub repository that has CI, whatever the number of agents. Where GitHub offers no merge queue, use the fallback under "Without a merge queue". Workflow structure, action pinning and the `ci-gate` job are in the `ci-github-actions` skill. Release tooling is in `trunk-dev-release-setup`.
 
 ## 1. Land on main through a merge queue
 
@@ -12,7 +12,7 @@ When you create or review a repository's CI, branch protection or landing flow, 
   - `max_entries_to_build: 2`.
   - `max_entries_to_merge: 8` and `min_entries_to_merge: 1` (group size 8 and 1).
   - `min_entries_to_merge_wait_minutes: 5`.
-  - `check_response_timeout_minutes: 6` (360 seconds).
+  - `check_response_timeout_minutes: 360` (six hours).
 - Every workflow that has a required check has a `merge_group:` trigger. Do this on every repository that has CI.
 - Keep the `pull_request` rule and the `required_status_checks` rule.
 - Set `strict_required_status_checks_policy: false`, because a strict policy only forces rebases. The merge queue already tests each group against the latest main ([required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging)).
@@ -45,7 +45,7 @@ When you create or review a repository's CI, branch protection or landing flow, 
       "merge_method": "SQUASH", "grouping_strategy": "HEADGREEN",
       "max_entries_to_build": 2, "max_entries_to_merge": 8,
       "min_entries_to_merge": 1, "min_entries_to_merge_wait_minutes": 5,
-      "check_response_timeout_minutes": 6 } }
+      "check_response_timeout_minutes": 360 } }
   ]
 }
 ```
@@ -56,7 +56,7 @@ GitHub offers merge queues only in public repositories that an organization owns
 
 - Set `strict_required_status_checks_policy: true`.
 - Keep the full matrix on PRs: do not cut the PR lane (section 2).
-- Land one PR at a time. Before you land the next PR, update its branch and let its checks pass (the only case where a PR branch takes main).
+- Land one PR at a time. Before you land the next PR, rebase its branch onto main and let its checks pass. Rebasing is the only update this fallback allows: never merge main into a PR branch.
 
 ## 2. Run two CI lanes
 
