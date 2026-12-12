@@ -6,7 +6,7 @@ import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-age
 import { NO_WORKAROUND } from "@srobroek/opencode-lib/bd-embedded-write-lock"
 import { commandResult, type PreflightDeps } from "../shared/preflight.ts"
 import type { SliceDeps } from "../shared/slice.ts"
-import { BEADS_PI_TOOLS, type BeadsPiDeps, keptAlive, setupBeadsPi } from "./beads.ts"
+import { BEADS_PI_TOOLS, type BeadsPiDeps, keptAlive, setupBeadsPi, sliceConfirmSetting } from "./beads.ts"
 
 // The real path: the write gate asks the store of the file a write really lands in, and macOS puts tmpdir behind /var -> /private/var.
 const root = realpathSync(mkdtempSync(join(tmpdir(), "beads-pi-")))
@@ -606,6 +606,66 @@ describe("beads_slice tool", () => {
       expect(result?.details).toMatchObject({ ok: answer })
       expect(writes).toHaveLength(answer ? 3 : 0)
     }
+  })
+
+  describe("confirmation setting", () => {
+    const settingsFile = (body: string): string => {
+      const dir = mkdtempSync(join(tmpdir(), "beads-settings-"))
+      const path = join(dir, "settings.json")
+      writeFileSync(path, body)
+      return path
+    }
+    const run = async (settings: string, project?: string) => {
+      const writes: string[][] = []
+      let asked = 0
+      const ui = { notify: () => {}, confirm: async () => {
+          asked++
+          return false
+        },
+      }
+      const { tools } = setup({ slice: movable(writes), settingsPath: () => settings })
+      const tool = tools.find((candidate) => candidate.name === "beads_slice")
+      // A project's .pi/settings.json sits beside the cwd; the tool never reads it.
+      const cwd = project ?? ROOT.cwd ?? repo
+      const result = await tool?.execute("t-c", { action: "move", id: "b", to: "backlog" }, undefined, undefined, { ...ctxFor({ ...ROOT, cwd }), hasUI: true, ui } as never)
+      return { result, writes, asked }
+    }
+
+    test("default and sliceConfirm true ask; a declined dialog writes nothing", async () => {
+      for (const body of ["{}", '{"beads":{"sliceConfirm":true}}']) {
+        const { result, writes, asked } = await run(settingsFile(body))
+        expect(asked).toBe(1)
+        expect(result?.details).toMatchObject({ ok: false })
+        expect(writes).toEqual([])
+      }
+    })
+
+    test("sliceConfirm false skips the dialog and writes, with or without a UI", async () => {
+      const { result, writes, asked } = await run(settingsFile('{"beads":{"sliceConfirm":false}}'))
+      expect(asked).toBe(0)
+      expect(result?.details).toMatchObject({ ok: true })
+      expect(writes).toHaveLength(3)
+      const noUi = setup({ slice: movable([]), settingsPath: () => settingsFile('{"beads":{"sliceConfirm":false}}') })
+      const tool = noUi.tools.find((candidate) => candidate.name === "beads_slice")
+      const out = await tool?.execute("t-n", { action: "move", id: "b", to: "backlog" }, undefined, undefined, { ...ctxFor(ROOT), hasUI: false } as never)
+      expect(out?.details).toMatchObject({ ok: true })
+    })
+
+    test("a project .pi/settings.json cannot turn the dialog off", async () => {
+      const project = mkdtempSync(join(tmpdir(), "beads-project-"))
+      mkdirSync(join(project, ".pi"))
+      writeFileSync(join(project, ".pi", "settings.json"), '{"beads":{"sliceConfirm":false}}')
+      const { writes, asked } = await run(settingsFile("{}"), project)
+      expect(asked).toBe(1)
+      expect(writes).toEqual([])
+    })
+
+    test("sliceConfirmSetting: only an explicit false turns it off, a bad file warns and keeps asking", () => {
+      expect(sliceConfirmSetting(settingsFile('{"beads":{"sliceConfirm":"no"}}')).confirm).toBe(true)
+      const bad = sliceConfirmSetting(settingsFile("{"))
+      expect(bad.confirm).toBe(true)
+      expect(bad.warning).toContain("beads")
+    })
   })
 })
 

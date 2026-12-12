@@ -11,11 +11,12 @@
 import { realpathSync } from "node:fs"
 import { dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import type { ExtensionAPI, ExtensionContext, ToolCallEventResult, ToolLoadoutChanges } from "@earendil-works/pi-coding-agent"
+import { type ExtensionAPI, type ExtensionContext, getAgentDir, type ToolCallEventResult, type ToolLoadoutChanges } from "@earendil-works/pi-coding-agent"
 import { embeddedWriteRunner } from "@srobroek/opencode-lib/bd-embedded-write-lock"
 import { actorHost, legacyReassignHint } from "@srobroek/opencode-lib/beads-host"
 import { existingStore, sessionPinCandidates } from "@srobroek/opencode-lib/beads-store"
 import { readSessionHeader, type SessionHeaderView } from "@srobroek/opencode-lib/pi-session-header"
+import { loadPiPluginSettings, PI_SETTINGS_FILE } from "@srobroek/opencode-lib/pi-settings"
 import { type TSchema, Type } from "typebox"
 import { contentionAdvisory } from "../opencode/src/claims.ts"
 import { FORMULAS_DESCRIPTION, FORMULAS_INPUT, FORMULAS_TOOL, runFormulas } from "../opencode/src/formulas.ts"
@@ -121,6 +122,18 @@ export type BeadsPiDeps = {
   skillsDirectory?: string
   /** Replaces the real bd and git runners of `beads_slice`; `authorize` is the Pi confirmation. */
   slice?: (cwd: string, env: NodeJS.ProcessEnv, authorize: SliceDeps["authorize"]) => SliceDeps
+  /** Replaces the user settings file, `<agentDir>/settings.json`, whose `beads` key holds `sliceConfirm`. */
+  settingsPath?: () => string
+}
+
+/**
+ * Whether `beads_slice` asks before a `move` or `cut` write: on unless the `beads` key of the user
+ * settings file sets `sliceConfirm` to `false`. Only the user file is read, never a project's
+ * `.pi/settings.json`, so a repository cannot turn the dialog off. Returns the warning for an unusable file.
+ */
+export function sliceConfirmSetting(path: string): { confirm: boolean; warning?: string } {
+  const loaded = loadPiPluginSettings(path, "beads", "beads_slice keeps asking")
+  return { confirm: loaded.options.sliceConfirm !== false, warning: loaded.warning }
 }
 
 /** The tools this extension registers, all left out of the model's requests without a Beads store. */
@@ -389,7 +402,10 @@ export function setupBeadsPi(pi: ExtensionAPI, deps: BeadsPiDeps = {}): void {
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       // The tool reads and writes as this session's bash calls would: its store pin and its actor.
       const env = actorEnvironment(pinnedEnvironment(ctx.cwd, baseEnv(), cachedPinFor), identityOf(ctx).actor)
-      const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, sliceAuthorizer(ctx)))
+      const setting = sliceConfirmSetting((deps.settingsPath ?? (() => join(getAgentDir(), PI_SETTINGS_FILE)))())
+      if (setting.warning !== undefined && ctx.hasUI) ctx.ui.notify(setting.warning, "warning")
+      const authorize = setting.confirm ? sliceAuthorizer(ctx) : undefined
+      const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, authorize))
       // A readiness-only cut answers with its blockers, and a write the user did not approve answers
       // with its planned commands; every other refusal or failed write is an error.
       const readinessOnly = outcome.metadata.readiness !== undefined && (params as { tag?: unknown }).tag === undefined

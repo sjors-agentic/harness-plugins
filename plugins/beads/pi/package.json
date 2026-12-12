@@ -26,6 +26,7 @@
     "provenance": true
   },
   "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
   },
   "pi": {
