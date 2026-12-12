@@ -99,7 +99,7 @@ Follow `new-project` for harness configuration, project-local plugins or package
 - Release: `trunk-dev-release-setup`; release-please is the GitHub alternative.
 - CI on the selected forge: use GitHub Actions or GitLab CI and the language's CI notes in its
   plugin skills.
-- For GitHub-specific branch protection, merge queues and CI lanes, load `delivery-git-workflow`
+- For GitHub-specific branch protection, merge queues (every repo with CI), CI lanes and CodeQL (weekly schedule, never on PRs), load `delivery-git-workflow`
   and read its `repo-setup-parallel-agents.md` reference.
 - Worktrees: `references/worktrees.md` (the `worktrunk` plugin). For Rust, never set a global
   `CARGO_TARGET_DIR` (`ops-no-global-cargo-target`); caches follow `ops-toolchain-cache-policy`.

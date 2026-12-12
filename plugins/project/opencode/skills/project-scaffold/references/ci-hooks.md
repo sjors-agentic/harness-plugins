@@ -38,7 +38,7 @@ fails on any change. Formatters and safe lint fixes stay in `just fmt`, never in
   that `ci-gate` already needs (`license-picker`, `references/reuse.md`).
 - Security: separate `TruffleHog` history/verification scan; keep unverified findings
   reviewable, not hidden by `--results=verified`. Enable push protection where available.
-  Choose jobs by capability: `CodeQL` for supported languages and repository entitlement;
+  Choose jobs by capability: `CodeQL` for supported languages and repository entitlement, as an advanced-setup workflow on a weekly `schedule:` plus `workflow_dispatch:` only, never a required check (`delivery-git-workflow`, `repo-setup-parallel-agents.md`);
   `Semgrep CE` or `Opengrep` for SAST; `OSV-Scanner` v2 or the language-native SCA task.
   `Semgrep`-maintained rules changed licence in December 2024: review rule licences
   separately from the LGPL engine, especially for competing/SaaS use.
