@@ -406,12 +406,14 @@ export function setupBeadsPi(pi: ExtensionAPI, deps: BeadsPiDeps = {}): void {
       if (setting.warning !== undefined && ctx.hasUI) ctx.ui.notify(setting.warning, "warning")
       const authorize = setting.confirm ? sliceAuthorizer(ctx) : undefined
       const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, authorize))
+      // A session without a UI cannot see a notification, so the settings warning goes into the result.
+      const warned = setting.warning !== undefined && !ctx.hasUI ? `${setting.warning}\n${outcome.content}` : outcome.content
       // A readiness-only cut answers with its blockers, and a write the user did not approve answers
       // with its planned commands; every other refusal or failed write is an error.
       const readinessOnly = outcome.metadata.readiness !== undefined && (params as { tag?: unknown }).tag === undefined
       const unapproved = outcome.metadata.planned !== undefined
-      if (!outcome.metadata.ok && !readinessOnly && !unapproved) throw new Error(outcome.content)
-      return { content: [{ type: "text" as const, text: outcome.content }], details: outcome.metadata }
+      if (!outcome.metadata.ok && !readinessOnly && !unapproved) throw new Error(warned)
+      return { content: [{ type: "text" as const, text: warned }], details: outcome.metadata }
     },
   })
 }

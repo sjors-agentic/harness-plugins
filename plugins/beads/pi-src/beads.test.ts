@@ -71,6 +71,8 @@ function setup(deps: BeadsPiDeps = {}) {
     env: {},
     pinFor: () => undefined,
     readHeader: (file) => headers[file],
+    // Never the developer's own settings: a missing file means the default, which is confirm.
+    settingsPath: () => join(root, "no-settings.json"),
     ...deps,
   })
   const bash = async (command: string, session: Session = ROOT) => {
@@ -662,9 +664,21 @@ describe("beads_slice tool", () => {
 
     test("sliceConfirmSetting: only an explicit false turns it off, a bad file warns and keeps asking", () => {
       expect(sliceConfirmSetting(settingsFile('{"beads":{"sliceConfirm":"no"}}')).confirm).toBe(true)
+      expect(sliceConfirmSetting(join(root, "missing-settings.json")).confirm).toBe(true)
       const bad = sliceConfirmSetting(settingsFile("{"))
       expect(bad.confirm).toBe(true)
       expect(bad.warning).toContain("beads")
+    })
+
+    test("without a UI, an unusable settings file keeps asking and the result carries the warning", async () => {
+      const writes: string[][] = []
+      const bad = settingsFile("{")
+      const noUi = setup({ slice: movable(writes), settingsPath: () => bad })
+      const tool = noUi.tools.find((candidate) => candidate.name === "beads_slice")
+      const out = await tool?.execute("t-w", { action: "move", id: "b", to: "backlog" }, undefined, undefined, { ...ctxFor(ROOT), hasUI: false } as never)
+      expect(writes).toEqual([])
+      const text = (out?.content as { text: string }[] | undefined)?.[0]?.text ?? ""
+      expect(text).toContain(sliceConfirmSetting(bad).warning ?? "<no warning>")
     })
   })
 })

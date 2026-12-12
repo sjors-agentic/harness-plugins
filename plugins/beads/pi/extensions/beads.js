@@ -6847,11 +6847,13 @@ function setupBeadsPi(pi, deps = {}) {
         ctx.ui.notify(setting.warning, "warning");
       const authorize = setting.confirm ? sliceAuthorizer(ctx) : undefined;
       const outcome = await runSlice(params, (deps.slice ?? systemSliceDeps)(ctx.cwd, env, authorize));
+      const warned = setting.warning !== undefined && !ctx.hasUI ? `${setting.warning}
+${outcome.content}` : outcome.content;
       const readinessOnly = outcome.metadata.readiness !== undefined && params.tag === undefined;
       const unapproved = outcome.metadata.planned !== undefined;
       if (!outcome.metadata.ok && !readinessOnly && !unapproved)
-        throw new Error(outcome.content);
-      return { content: [{ type: "text", text: outcome.content }], details: outcome.metadata };
+        throw new Error(warned);
+      return { content: [{ type: "text", text: warned }], details: outcome.metadata };
     }
   });
 }
