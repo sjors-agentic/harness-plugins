@@ -1,3 +1,5 @@
+## trunk-dev [2.1.5](https://github.com/srobroek/harness-plugins/compare/trunk-dev--v2.1.4...trunk-dev--v2.1.5) (2026-12-12)
+
 ## trunk-dev [2.1.4](https://github.com/srobroek/harness-plugins/compare/trunk-dev--v2.1.3...trunk-dev--v2.1.4) (2026-12-10)
 
 ### Bug Fixes
