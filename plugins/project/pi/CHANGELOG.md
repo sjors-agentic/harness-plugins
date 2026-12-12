@@ -1,3 +1,5 @@
+## project [2.5.2](https://github.com/srobroek/harness-plugins/compare/project--v2.5.1...project--v2.5.2) (2026-12-12)
+
 ## project [2.5.1](https://github.com/srobroek/harness-plugins/compare/project--v2.5.0...project--v2.5.1) (2026-12-10)
 
 ### Bug Fixes
