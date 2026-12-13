@@ -28,7 +28,9 @@ authenticated calls (set `AWS_PROFILE` before starting OpenCode to pick a profil
 ### OMP and Pi
 
 The shared MCP source is [`common/.mcp.json`](common/.mcp.json); harness-kit generates
-the OMP and Pi MCP declarations from it. Both servers are available in OMP and Pi:
+the OMP MCP declaration from it. The Pi package registers no MCP server: Kiro Crew or
+pi's own `~/.pi/agent/mcp.json` provides `aws-mcp` and `aws-pricing`, and pi refuses a
+second server under the same name. Both servers are available in OMP:
 the AWS MCP Server is read-only and works without AWS credentials for documentation
 and guided skills, while AWS Pricing uses the default AWS credential chain for
 authenticated pricing queries. OMP does not substitute credential variables in

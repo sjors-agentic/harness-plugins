@@ -240,12 +240,15 @@ export async function buildPlugin(dir: string, build = readBuild(dir)): Promise<
   return outputs
 }
 
-/** `common/.mcp.json` is copied to the root of every harness tree: Claude Code reads it, and the OpenCode plugin reads the same servers. */
+/**
+ * `common/.mcp.json` is copied to the root of every harness tree but Claude Code's: the OpenCode plugin reads the same
+ * servers. harness-kit writes `claude/.mcp.json` itself, without its authoring fields such as `harnesses`.
+ */
 export function mcpCopies(dir: string, harnesses: readonly string[]): Output[] {
   const source = path.join(dir, "common", ".mcp.json")
   if (!existsSync(source)) return []
   const contents = readFileSync(source, "utf8")
-  return harnesses.map((harness) => ({ file: path.join(dir, harness, ".mcp.json"), contents }))
+  return harnesses.filter((harness) => harness !== "claude").map((harness) => ({ file: path.join(dir, harness, ".mcp.json"), contents }))
 }
 
 const AGENT_SOURCES = "agents.src"

@@ -8,6 +8,11 @@
         "https://aws-mcp.us-east-1.api.aws/mcp",
         "--read-only",
         "--skip-auth"
+      ],
+      "harnesses": [
+        "opencode",
+        "claude",
+        "omp"
       ]
     },
     "aws-pricing": {
@@ -20,7 +25,12 @@
       "env": {
         "AWS_REGION": "us-east-1",
         "FASTMCP_LOG_LEVEL": "ERROR"
-      }
+      },
+      "harnesses": [
+        "opencode",
+        "claude",
+        "omp"
+      ]
     }
   }
 }
