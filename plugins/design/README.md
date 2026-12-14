@@ -258,7 +258,7 @@ as a Linux ARM server, it drives Playwright's Chromium. Install that Chromium on
 pinned Playwright MCP, so the browser revision matches the one the server looks for:
 
 ```sh
-npx -y @playwright/mcp@0.0.86 install-browser chromium chromium-headless-shell
+npx -y @playwright/mcp@0.0.87 install-browser chromium chromium-headless-shell
 ```
 
 ### Scan tool
@@ -315,7 +315,7 @@ Playwright MCP rule instead: headless on Linux without `DISPLAY`, unless its `en
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--browser", "chrome", "--viewport-size", "1440x900", "--ignore-roots", "--file-paths", "absolute"],
+      "args": ["-y", "@playwright/mcp@0.0.87", "--isolated", "--browser", "chrome", "--viewport-size", "1440x900", "--ignore-roots", "--file-paths", "absolute"],
       "cwd": "~/.cache/pi-design-playwright",
       "toolExposure": { "browser_run_code_unsafe": "hidden", "browser_file_upload": "hidden", "browser_drop": "hidden" }
     }
@@ -338,7 +338,7 @@ register it.
      "mcpServers": {
        "playwright-mine": {
          "command": "npx",
-         "args": ["-y", "@playwright/mcp@0.0.86", "--extension", "--session-name", "pi", "--session-color", "red", "--ignore-roots", "--file-paths", "absolute", "--redact-url-params", "access_token,code,state,id_token"],
+         "args": ["-y", "@playwright/mcp@0.0.87", "--extension", "--session-name", "pi", "--session-color", "red", "--ignore-roots", "--file-paths", "absolute", "--redact-url-params", "access_token,code,state,id_token"],
          "cwd": "~/.cache/pi-playwright-mine",
          "env": { "npm_config_registry": "https://registry.npmjs.org/" },
          "enabled": false,

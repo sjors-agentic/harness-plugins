@@ -2,7 +2,7 @@
 import type { McpServerConfig } from "@earendil-works/pi-coding-agent"
 
 /** The @playwright/mcp release the server runs; Renovate bumps it (renovate.json). */
-export const PLAYWRIGHT_MCP_VERSION = "0.0.86"
+export const PLAYWRIGHT_MCP_VERSION = "0.0.87"
 
 export const PLAYWRIGHT_SERVER = "playwright"
 
