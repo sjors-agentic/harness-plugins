@@ -344,7 +344,7 @@ async function runScan(params, cwd, signal, exec = spawnScan, runner = NPX_RUNNE
 }
 
 // plugins/design/pi-src/playwright.ts
-var PLAYWRIGHT_MCP_VERSION = "0.0.86";
+var PLAYWRIGHT_MCP_VERSION = "0.0.87";
 var PLAYWRIGHT_SERVER = "playwright";
 var PLAYWRIGHT_ARGS = [
   "-y",
