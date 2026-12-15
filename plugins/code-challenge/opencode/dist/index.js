@@ -3561,7 +3561,7 @@ var PINS = {
   knip: "6.55.0",
   "dependency-cruiser": "18.9.1",
   jscpd: "5.4.3",
-  eslint: "10.16.0",
+  eslint: "10.17.0",
   "@e18e/eslint-plugin": "0.8.1",
   ruff: "0.17.7",
   vulture: "2.16",
