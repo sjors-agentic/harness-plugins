@@ -5,9 +5,9 @@ This skill is vendored, in modified form, from:
 
   Project:     Impeccable
   Repository:  https://github.com/pbakaus/impeccable
-  Release:     skill-v4.13.8 (commit 9a9d200)
-  Tarball:     https://api.github.com/repos/pbakaus/impeccable/tarball/refs/tags/skill-v4.13.8
-               sha256 2f2eab79d63e4d243780981d39847cda566639cdf9326d78e0f8d8725d0019c5
+  Release:     skill-v4.13.16 (commit df119e7)
+  Tarball:     https://api.github.com/repos/pbakaus/impeccable/tarball/refs/tags/skill-v4.13.16
+               sha256 b745f3f864fc17a0c21a752cb4125ac7cd95818f781c869fefe1f8f31e389665
                (approved in scripts/impeccable-pins.json, checked before extraction)
   Source path: plugin/skills/impeccable (Claude Code), .opencode/skills/impeccable (OpenCode),
                .pi/skills/impeccable (pi)

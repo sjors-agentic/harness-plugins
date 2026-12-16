@@ -1,4 +1,4 @@
-<!-- Vendored from pbakaus/impeccable skill-v4.13.8 (Apache-2.0) and modified by the design plugin; see NOTICE. Written by scripts/vendor-impeccable.ts; do not edit. -->
+<!-- Vendored from pbakaus/impeccable skill-v4.13.16 (Apache-2.0) and modified by the design plugin; see NOTICE. Written by scripts/vendor-impeccable.ts; do not edit. -->
 
 Layout turns product priority into reading order, grouping, rhythm, and usable space. Diagnose the structural problem before moving boxes.
 
@@ -27,7 +27,7 @@ When a sub-agent tool is available and permitted, run these independently; other
 2. **Mechanical scan:** run:
 
 ```bash
-<skill-base-dir>/scripts/impeccable detect --json --scope layout [target files or dirs]
+<skill-base-dir>/scripts/impeccable detect --json --scope layout [target files or dirs, each single-quoted]
 ```
 
 Also inspect arbitrary spacing, overflow, stacking, and container behavior the detector cannot resolve. Keep mechanical evidence out of the first assessment, then synthesize both passes before editing. A clean scan cannot prove hierarchy or rhythm.
