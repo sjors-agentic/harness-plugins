@@ -1,3 +1,9 @@
+## design [0.18.3](https://github.com/srobroek/harness-plugins/compare/design--v0.18.2...design--v0.18.3) (2026-12-16)
+
+### Bug Fixes
+
+* **design:** update dependency pbakaus/impeccable to v4.13.16 ([#513](https://github.com/srobroek/harness-plugins/issues/513)) ([893fe7b](https://github.com/srobroek/harness-plugins/commit/893fe7bee57e58ff3af73f7c3f9f868ec46e2a45))
+
 ## design [0.18.2](https://github.com/srobroek/harness-plugins/compare/design--v0.18.1...design--v0.18.2) (2026-12-11)
 
 ### Bug Fixes
