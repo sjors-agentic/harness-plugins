@@ -1,3 +1,13 @@
+## speckit-beads [3.5.0](https://github.com/srobroek/harness-plugins/compare/speckit-beads--v3.4.1...speckit-beads--v3.5.0) (2026-12-17)
+
+### Features
+
+* **beads:** label steps from bd 1.4.0 vars and require bd 1.4.0 ([adb0ddd](https://github.com/srobroek/harness-plugins/commit/adb0dddc9cad41da156fab39ceee28cdd67bc08c))
+
+### Bug Fixes
+
+* **beads:** pour optional-step formulas on bd 1.4.0 ([f598ac6](https://github.com/srobroek/harness-plugins/commit/f598ac6f15ca89a0bcf7ec5e9d91bd32c2bcbec3))
+
 ## speckit-beads [3.4.1](https://github.com/srobroek/harness-plugins/compare/speckit-beads--v3.4.0...speckit-beads--v3.4.1) (2026-12-10)
 
 ### Bug Fixes
