@@ -28,6 +28,12 @@
 - **Cause:** Many agents write to one embedded ledger, and the lock lets one writer in at a time. The wait ran out before this command got its turn.
 - **Fix:** Retry the same command as its own simple command. Do not delete the lock file of a live holder. [contention-retry.md](contention-retry.md) has the full policy.
 
+## The first `bd ready` in a new embedded store is not locked
+
+- **Symptom:** In a freshly initialised embedded store, the Dolt journal index and manifest under `.beads/embeddeddolt/` change after the first bare `bd ready`. Later calls change nothing.
+- **Cause:** bd 1.4.0 writes them once, on the first `bd ready` of a store (measured in scratch stores; `bd list`, `bd blocked` and `bd info` wrote nothing). The embedded write lock classifies `ready` as a read, because locking it would refuse `bd ready --json | jq ...` pipelines on every store, and no file check can tell whether the one-time write already happened. No corruption has been seen. If that first call overlaps another writer, the plugin does not serialise them.
+- **Fix:** After `bd init` or `bd bootstrap`, run one `bd ready` while no other agent writes to the store, then start the parallel work. Retry a `bd` command that fails right after that first call.
+
 ## The actor gate is a safety net, not a lock
 
 - **Symptom:** A subagent's advisory says a create or claim has no `BEADS_ACTOR` or `BD_ACTOR`, or someone asks the gate to catch a wrong actor.

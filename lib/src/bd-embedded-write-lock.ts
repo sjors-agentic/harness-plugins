@@ -325,8 +325,19 @@ function registry(): Registry {
 
 /**
  * Verbs proven NOT to write, read from each verb's own `bd <verb> --help` on 1.3.1.
- * Rechecked on 1.4.0: every form here left the store's database files unchanged, and no verb gained a
- * write flag beyond WRITE_FLAGS. `bd show <id>` still rewrites `.beads/last-touched`, a file outside the database.
+ * Rechecked on 1.4.0: every form here left the store's database files unchanged, except one: the first
+ * `bd ready` in a freshly initialised store writes the Dolt journal index and manifest once (1.4.0; every
+ * later call, and `list`, `blocked` and `info`, wrote nothing). No verb gained a write flag beyond
+ * WRITE_FLAGS. `bd show <id>` still rewrites `.beads/last-touched`, a file outside the database.
+ *
+ * KNOWN EXCEPTION, kept on purpose: `ready` stays a read. The write happens once per store, and no file
+ * check tells the lock whether it already happened: the journal and manifest look the same before and
+ * after. Treating `ready` as a write would refuse `bd ready --json | jq ...` in pipelines on every
+ * embedded store, which is the most common read an agent runs. The window is the first `bd ready` of a
+ * store's life overlapping another writer; no corruption has been seen. Standalone embedded stores are
+ * exposed, so beads-guide pitfalls.md tells agents to run the first `bd ready` of a new store while no
+ * other writer is active. Verbs new in
+ * 1.4.0 (`batch`, `rules`, `recompute-blocked`, `upgrade`, `versions` ...) are absent here, so they lock.
  * Everything absent from this table is treated as a write.
  *
  * The direction is deliberate. A write list has to name every writing verb, and
