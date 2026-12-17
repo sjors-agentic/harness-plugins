@@ -18,7 +18,7 @@ installs the formulas, and nothing switches that off.
 
 | Tool | Needed for | Version |
 | --- | --- | --- |
-| `bd` | The beads workspace, the formulas and the task state. Setup and the tasks.md guard ask `bd -C <repository> where`. Required. | 1.3.0 or later |
+| `bd` | The beads workspace, the formulas and the task state. Setup and the tasks.md guard ask `bd -C <repository> where`. Required. | 1.4.0 or later |
 | `specify` | `speckit_setup`'s `specify init` and extension installs | 1.4.0 or later |
 
 On pi, a session start reports a missing or too-old tool with its install hint

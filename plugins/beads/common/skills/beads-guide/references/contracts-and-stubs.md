@@ -2,7 +2,7 @@
 
 When workstreams run in parallel and one task needs another workstream's
 unfinished work, use this pattern. The commands and edge directions match
-bd 1.3.1.
+bd 1.3.1 and 1.4.0.
 
 A `blocks` edge hides its dependent from `bd ready`. When every cross-workstream
 dependency is a hard edge, the programme runs one step at a time. Split each

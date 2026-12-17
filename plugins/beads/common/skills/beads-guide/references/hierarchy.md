@@ -38,6 +38,8 @@ epic                               bd epic
    `bd mol bond beads-feature <epic> --type parallel --pour --ref <slug> --var title="<feature>"`.
 2. For a spike, add `--var tdd=no`. That drops the tests step.
 3. To land without a human sign-off, add `--var signoff=no`. That drops the gate.
+   On bd 1.4.0 both `tdd=no` and `signoff=no` fail the pour, because a later step still
+   names the dropped step in `needs`. Until the formula is fixed, pour with the defaults.
 4. Read the root id from `id_mapping["beads-feature"]`. It reads `<epic>.<slug>`.
 5. Claim the root: `bd update <root> --claim`. bd titles it from the `title` var.
 6. File the feature's tasks with `parent_id` set to the feature's `implement` step.
@@ -93,15 +95,17 @@ runs the next pass.
 
 Every step has the label `feature:<step>`. For example,
 `bd ready --label feature:review` lists every review that waits, in every feature.
-Before 1.4.0, bd does not fill variables into labels, so a label cannot name the
-feature (gastownhall/beads#5754).
+bd 1.4.0 fills variables into labels, but no label names the feature. The formula's only
+identifying var is `title`, free text. A title with a comma makes `bd list --label` queries
+return nothing, and a title near 255 characters exceeds the label limit and fails the pour.
+To list one feature's steps, use its root: `bd list --parent <root>` or `bd mol show <root>`.
 
 ## Routing and assignee
 
 Route with `metadata.execution_agent_type`, never with a step's `assignee`.
 
-- A preset assignee blocks `bd update --claim` for everyone else.
-- Before 1.4.0, bd also leaves `{{var}}` unexpanded in `assignee`.
+- A preset assignee blocks `bd update --claim` for everyone else (checked on bd 1.4.0, which
+  also fills `{{var}}` into `assignee`, so a formula must not preset it from a var).
 - The assignee records who holds the claim. `--claim` sets it from `BD_ACTOR`.
 
 ## Order between features

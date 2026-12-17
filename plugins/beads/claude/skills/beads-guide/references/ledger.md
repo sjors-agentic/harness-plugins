@@ -184,7 +184,7 @@ returns a non-zero status and rolls back every earlier line in that batch.
 ## Filtering before batching
 
 Use a read command to select IDs. Generate only the narrow mutation lines.
-Scratch tests on bd 1.3.0 produced these forms:
+Scratch tests on bd 1.3.0, rerun on 1.4.0, produced these forms:
 
 ```sh
 # Close stale open items selected from human-readable list output.

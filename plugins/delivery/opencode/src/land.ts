@@ -1071,7 +1071,7 @@ export function foreignCleanupStep(repo: string, root: string): string {
 
 /**
  * A close-out command for another repository's ledger: `bd -C '<clone>'` runs in that clone and
- * overrides a session-pinned `BEADS_DIR` (bd 1.3.1). A launcher such as `env` would hide `bd` from
+ * overrides a session-pinned `BEADS_DIR` (bd 1.3.1; rechecked on 1.4.0). A launcher such as `env` would hide `bd` from
  * the beads embedded write lock, which refuses it. Throws for a command that does not start with `bd `.
  */
 export function inClone(root: string, command: string): string {

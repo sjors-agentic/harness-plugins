@@ -20,7 +20,7 @@ import {
 } from "../opencode/src/release-labels.ts"
 
 /**
- * Issue types that root a feature. bd 1.3.4 gives a root poured from the `beads-feature`
+ * Issue types that root a feature. bd 1.3.4 and 1.4.0 give a root poured from the `beads-feature`
  * formula (`bd mol bond ... --pour`) the type `molecule`, not `feature`, and its steps the type
  * `task`; a hand-made or speckit feature root has the type `feature`. A feature root carries its
  * own slice; every bead below it carries no release label.
@@ -75,7 +75,7 @@ function metadataOf(value: unknown): Record<string, unknown> {
   }
 }
 
-/** What `bd config get KEY --json` answered: a value, unset (bd 1.3.4 prints `"value": ""`), or an unrecognized shape. */
+/** What `bd config get KEY --json` answered: a value, unset (bd 1.3.4 and 1.4.0 print `"value": ""`), or an unrecognized shape. */
 export type ConfigRead = { kind: "value"; value: string } | { kind: "unset" } | { kind: "invalid" }
 
 /** Read `bd config get KEY --json` (bare or `BD_JSON_ENVELOPE=1`); only a string `value` field is a valid answer. */

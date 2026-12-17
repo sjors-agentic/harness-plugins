@@ -299,13 +299,13 @@ def check_bd_version_supported(state: dict[str, Any]) -> dict[str, Any]:
     if prerelease:
         return result(
             "fail",
-            f"bd version {rendered}-{prerelease} is a prerelease; stable 1.3.0 or later is required",
+            f"bd version {rendered}-{prerelease} is a prerelease; stable 1.4.0 or later is required",
             None,
         )
-    if (major, minor, patch) < (1, 3, 0):
+    if (major, minor, patch) < (1, 4, 0):
         return result(
             "fail",
-            f"bd version {rendered} is older than stable 1.3.0",
+            f"bd version {rendered} is older than stable 1.4.0",
             None,
         )
     return result("pass", f"bd version {rendered} is stable and supported")
@@ -553,7 +553,7 @@ BACKLOG_LABEL = "release:backlog"
 CUT_METADATA_KEY = "release_cut"
 FINAL_CUT = "final"
 RELEASE_FINDINGS_SHOWN = 3
-# bd 1.3.4 gives a root poured from the beads-feature formula the type "molecule", not "feature".
+# bd 1.3.4 and 1.4.0 give a root poured from the beads-feature formula the type "molecule", not "feature".
 FEATURE_ROOT_TYPES = frozenset({"feature", "molecule"})
 SLICED_TYPES = frozenset({"epic", "bug", "task"}) | FEATURE_ROOT_TYPES
 # A slice number has no leading zero and at most four digits, as in release-labels.ts.
@@ -655,7 +655,7 @@ def envelope_data(value: Any) -> Any:
 
 
 def read_config(value: Any) -> tuple[str, str | None]:
-    """("value", text), ("unset", None) for bd 1.3.4's "value": "", or ("invalid", None) for any other shape."""
+    """("value", text), ("unset", None) for bd 1.3.4 and 1.4.0's "value": "", or ("invalid", None) for any other shape."""
     data = envelope_data(value)
     if not isinstance(data, dict) or not isinstance(data.get("value"), str):
         return "invalid", None

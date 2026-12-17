@@ -18,5 +18,5 @@ SpecKit on Beads: a tasks.md guard, setup, ledger and bugfix skills, formulas, a
 
 | Tool | Required | Version | For | Install |
 | --- | --- | --- | --- | --- |
-| bd | yes | >=1.3.0 | the Beads workspace, formulas and task state; the tasks.md guard probes it | mise use -g aqua:gastownhall/beads, or see https://github.com/gastownhall/beads/blob/main/docs/getting-started/installation.md |
+| bd | yes | >=1.4.0 | the Beads workspace, formulas and task state; the tasks.md guard probes it | mise use -g aqua:gastownhall/beads, or see https://github.com/gastownhall/beads/blob/main/docs/getting-started/installation.md |
 | specify | no | >=1.4.0 | speckit_setup's specify init and extension installs | mise use -g pipx:specify-cli, or see https://github.com/github/spec-kit |

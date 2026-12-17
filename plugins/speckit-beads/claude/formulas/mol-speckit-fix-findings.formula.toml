@@ -23,13 +23,13 @@ type = "workflow"
 
 [vars.feature]
 required = true
-pattern = "^[0-9]{3}-[a-z0-9-]+$"
+pattern = "^[0-9]{3}-[a-z0-9-]{1,246}$"
 
 [[steps]]
 id = "fix-findings-run"
 title = "fix findings {{feature}}"
 type = "task"
-labels = ["speckit:subprocess", "sub:fix-findings"]
+labels = ["speckit:subprocess", "sub:fix-findings", "spec:{{feature}}"]
 description = "Run /speckit.fix-findings.run: iteratively analyze and fix spec findings. The extension caps itself at 5 iterations. Record the iteration count and the surviving finding list on this bead; per-iteration chatter rides a [wisp:worklog] wisp linked relates-to this step. If the extension is unavailable, perform the described work directly, record the fallback on this bead, keep the same deliverable and checks, and never skip review or verification."
 
 [steps.metadata]
@@ -40,5 +40,5 @@ id = "fix-findings-verdict"
 title = "fix findings verdict {{feature}}"
 type = "task"
 needs = ["fix-findings-run"]
-labels = ["speckit:subprocess", "sub:fix-findings"]
+labels = ["speckit:subprocess", "sub:fix-findings", "spec:{{feature}}"]
 description = "Read the finding set the run step left. Empty: close with the count. Non-empty because the 5-iteration cap was hit: bond a second mol-speckit-fix-findings onto the same step rather than reopening the run step, so each pass keeps its own iteration count. Diagnose a finding that survives two passes before routing it: a spec cause goes to mol-speckit-iterate, an implementation defect to mol-speckit-bugfix. Pass count alone does not decide."

@@ -325,6 +325,20 @@ function registry(): Registry {
 
 /**
  * Verbs proven NOT to write, read from each verb's own `bd <verb> --help` on 1.3.1.
+ * Rechecked on 1.4.0: every form here left the store's database files unchanged, except one: the first
+ * `bd ready` in a freshly initialised store can write the Dolt journal index and manifest once (seen on
+ * bd 1.4.0 in some scratch stores; a second reviewer's fresh store changed only a metrics file; every
+ * later call, and `list`, `blocked` and `info`, wrote nothing). No verb gained a write flag beyond
+ * WRITE_FLAGS. `bd show <id>` still rewrites `.beads/last-touched`, a file outside the database.
+ *
+ * KNOWN EXCEPTION, kept on purpose: `ready` stays a read. The write happens once per store, and no file
+ * check tells the lock whether it already happened: the journal and manifest look the same before and
+ * after. Treating `ready` as a write would refuse `bd ready --json | jq ...` in pipelines on every
+ * embedded store, which is the most common read an agent runs. The window is the first `bd ready` of a
+ * store's life overlapping another writer; no corruption has been seen. Standalone embedded stores are
+ * exposed, so beads-guide pitfalls.md tells agents to run the first `bd ready` of a new store while no
+ * other writer is active. Verbs new in
+ * 1.4.0 (`batch`, `rules`, `recompute-blocked`, `upgrade`, `versions` ...) are absent here, so they lock.
  * Everything absent from this table is treated as a write.
  *
  * The direction is deliberate. A write list has to name every writing verb, and
@@ -384,7 +398,7 @@ const READS: Record<string, true | Record<string, true>> = {
   where: true,
   config: { get: true, list: true },
   dep: { list: true, tree: true },
-  // Verified read-only on bd 1.3.1: each form below left a scratch embedded store byte-identical.
+  // Verified read-only on bd 1.3.1 and again on 1.4.0: each form below left a scratch embedded store byte-identical.
   backup: { status: true },
   dolt: { status: true, show: true, test: true },
   epic: { status: true },
@@ -407,7 +421,7 @@ const NESTED_READS: Record<string, Record<string, Record<string, true>>> = { dol
 
 /**
  * Flags that turn one of the reads above back into a write, read from each verb's
- * own `--help` on bd 1.3.1. `bd orphans --fix` closes issues and `bd preflight
+ * own `--help` on bd 1.3.1 and 1.4.0. `bd orphans --fix` closes issues and `bd preflight
  * --fix` writes too, so a verb being a read is a statement about its bare form.
  */
 const WRITE_FLAGS: Record<string, string[]> = {
@@ -507,7 +521,7 @@ function selectedStoreFor(globals: string[], cwd: string, env: NodeJS.ProcessEnv
     return store
   }
   // The sibling lifecycle extension pins BEADS_DIR onto every bash call and onto the process, so it is
-  // the usual answer. Without it, bd 1.3.1 takes the `.beads` found from the directory, then BEADS_DB.
+  // the usual answer. Without it, bd 1.3.1 and 1.4.0 take the `.beads` found from the directory, then BEADS_DB.
   const store = ambientStore(cwd, env, (dir) => strictSessionPinFor(dir, env))
   refuseDotenvDb(store, cwd)
   return store
@@ -561,8 +575,9 @@ function embedded(store: string): boolean {
     // A carrier that is there but cannot be read safely (a symlink, a FIFO, an oversized
     // file) still marks an embedded store: when in doubt the write is locked, never skipped.
     if (read.kind === "unreadable" || (read.kind === "text" && read.text !== "")) return true
-    // A zero-byte carrier says nothing about the mode: bd 1.3.1 can write the YAML without a database
-    // (`bd config set`) or init one during `bd import`, so the mode is unknown and unknown is locked.
+    // A zero-byte carrier says nothing about the mode: bd 1.3.1 could write the YAML without a database
+    // (`bd config set`; bd 1.4.0 refuses it) and both versions init one during `bd import`, so the mode is
+    // unknown and unknown is locked.
     // Locking a store that turns out to be a server store is harmless.
     if (read.kind === "text") unknown = true
   }
@@ -662,7 +677,8 @@ const DB_VARIABLE = /BEADS_DB|BD_DB/
 
 /**
  * bd 1.3.1 verbs that skip store init (cmd/bd/main.go `noDbCommands` and the `bd:skip_store`
- * annotations on `doctor`, `worktree` and `schema`). Such a command picks its store with
+ * annotations on `doctor`, `worktree` and `schema`). Rechecked on 1.4.0 for `where`, `formula list`,
+ * `context` and `dolt show`; the rest of the list is from the 1.3.1 source. Such a command picks its store with
  * `selectedNoDBBeadsDir`: `--db`, then `BEADS_DB`, then `BD_DB`, and only then `BEADS_DIR`.
  */
 const SKIPS_STORE_INIT = new Set([
@@ -711,7 +727,7 @@ const MIGRATE_SKIPS_STORE_INIT = new Set([
   "legacy-sqlite",
 ])
 
-/** Whether bd 1.3.1 runs this invocation without store init, so `BEADS_DB` and `BD_DB` beat `BEADS_DIR`. */
+/** Whether bd 1.3.1 (and 1.4.0, for the verbs named above) runs this invocation without store init, so `BEADS_DB` and `BD_DB` beat `BEADS_DIR`. */
 function skipsStoreInit({ verb, args }: BdInvocation): boolean {
   const positional = args.filter((arg) => !arg.startsWith("-"))
   const sub = positional[0]

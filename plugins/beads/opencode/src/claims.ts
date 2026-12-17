@@ -288,7 +288,7 @@ export type ClaimInspection = { kind: "none" } | { kind: "refused"; reason: stri
 const LEDGER_SELECTOR = /^(?:-C|--db|--database|--directory|--global|--dolt-)/u
 
 /**
- * The ledger variables the plugin keys a claim on. A bd 1.3.1 store command opens `--db`, then
+ * The ledger variables the plugin keys a claim on. A bd 1.3.1 or 1.4.0 store command opens `--db`, then
  * `BEADS_DIR`, then the `.beads` found from the directory, then `BEADS_DB` only when none is found;
  * the plugin pins `BEADS_DIR` to that store. When the plugin's own process environment sets one,
  * that is the ledger every command of the session means; only a command that sets one to a

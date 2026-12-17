@@ -1,5 +1,13 @@
 export const APPROVAL_QUESTION = "Require routine human approval checkpoints for this spec/run? Yes or no."
 export const PROFILES = ["speckit-basic", "speckit-lean", "speckit-feature"] as const
+/** The `NNN-` prefix of a spec id. */
+const SPEC_NUMBER_LENGTH = 4
+/** bd's longest label. */
+const MAX_LABEL_LENGTH = 255
+/** The `spec:` label prefix that every formula step carries, followed by the whole spec id. */
+const SPEC_LABEL_PREFIX = "spec:"
+/** The longest slug after `NNN-` that a new run takes: `spec:NNN-<slug>` is one label, at most 255 characters, so 246. */
+export const MAX_NEW_SPEC_SLUG = MAX_LABEL_LENGTH - SPEC_LABEL_PREFIX.length - SPEC_NUMBER_LENGTH
 export type Approval = "yes" | "no"
 export type Profile = (typeof PROFILES)[number]
 export interface StartOptions {
@@ -432,6 +440,13 @@ export async function startSpec(input: StartOptions, command: Command): Promise<
   let root = options.root ? issueList(await command(["show", options.root]))[0] : roots[0]
   if (options.root && (!root || root.spec_id !== options.spec || !isRunRoot(root)))
     throw new Error("Root does not belong to this spec")
+  // The formulas label every step spec:<id>, and bd refuses a label over 255 characters, so a new run with a
+  // longer slug would pass the approval question and then fail at the pour. An existing run keeps its id and resumes as before.
+  const slugLength = options.spec.length - SPEC_NUMBER_LENGTH
+  if (root === undefined && slugLength > MAX_NEW_SPEC_SLUG)
+    throw new Error(
+      `Spec slug is ${slugLength} characters; a new run takes at most ${MAX_NEW_SPEC_SLUG} after the NNN- prefix, because every step carries the label spec:<id> and bd labels hold at most ${MAX_LABEL_LENGTH} characters. Shorten the slug. A run that already exists resumes under its old id.`,
+    )
   const { saved, mode: recordedMode } = recordedChoice(root, options.spec)
   const recorded = saved ?? (recordedMode === undefined ? undefined : inverse(recordedMode))
   if (recorded === "no" && requested === "yes")

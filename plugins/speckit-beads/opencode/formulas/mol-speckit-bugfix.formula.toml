@@ -23,13 +23,13 @@ type = "workflow"
 
 [vars.feature]
 required = true
-pattern = "^[0-9]{3}-[a-z0-9-]+$"
+pattern = "^[0-9]{3}-[a-z0-9-]{1,246}$"
 
 [[steps]]
 id = "bugfix-report"
 title = "bugfix report {{feature}}"
 type = "bug"
-labels = ["speckit:subprocess", "sub:bugfix"]
+labels = ["speckit:subprocess", "sub:bugfix", "spec:{{feature}}"]
 description = "Run /speckit.bugfix.report: capture the defect and trace it back to the spec, plan, and task beads that allowed it. The trace is the deliverable -- a bug with no artifact named is a bug that will recur. If the extension is unavailable, perform the described work directly, record the fallback on this bead, keep the same deliverable and checks, and never skip review or verification."
 
 [steps.metadata]
@@ -40,7 +40,7 @@ id = "bugfix-patch"
 title = "bugfix patch {{feature}}"
 type = "task"
 needs = ["bugfix-report"]
-labels = ["speckit:subprocess", "sub:bugfix"]
+labels = ["speckit:subprocess", "sub:bugfix", "spec:{{feature}}"]
 description = "Run /speckit.bugfix.patch: surgically update the spec, plan, and task beads the report named. Never write specs/{{feature}}/tasks.md; amend task beads instead. If the extension is unavailable, perform the described work directly, record the fallback on this bead, keep the same deliverable and checks, and never skip review or verification. On a reopen from bugfix-verify, comment which inconsistency this pass addresses before claiming, so the thread reads as a history rather than one overwritten state."
 
 [steps.metadata]
@@ -51,7 +51,7 @@ id = "bugfix-verify"
 title = "bugfix verify {{feature}}"
 type = "task"
 needs = ["bugfix-patch"]
-labels = ["speckit:subprocess", "sub:bugfix"]
+labels = ["speckit:subprocess", "sub:bugfix", "spec:{{feature}}"]
 description = "Run /speckit.bugfix.verify: check the patch is consistent across every artifact. Inconsistent: send it back with `bd update <bugfix-patch-id> --status open`, comment what is inconsistent, and leave this step open. Consistent: close with the artifact list checked. If the extension is unavailable, perform the described work directly, record the fallback on this bead, keep the same deliverable and checks, and never skip review or verification."
 
 [steps.metadata]

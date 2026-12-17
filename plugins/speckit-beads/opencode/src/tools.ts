@@ -50,7 +50,8 @@ export const START_INPUT = {
     spec: {
       type: "string",
       pattern: "^[0-9]{3}-[a-z0-9-]+$",
-      description: "NNN-slug spec identity; optional on resume when root is given",
+      description:
+        "NNN-slug spec identity; optional on resume when root is given. A new run takes a slug of at most 246 characters (the spec:<id> step label is capped at 255); an existing run resumes under any length",
     },
     workspace: { type: "string", description: "Repository root with .beads; defaults to the SpecKit workspace" },
     profile: { type: "string", enum: [...PROFILES], description: "default speckit-feature" },

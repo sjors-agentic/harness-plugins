@@ -39,7 +39,7 @@ const TYPE_ALIASES: Readonly<Record<string, string>> = { enhancement: "feature",
 const DEFAULT_TYPE = "task"
 const TRUE_VALUES: Readonly<Record<string, true>> = { true: true, "1": true, t: true, T: true, TRUE: true, True: true }
 
-/** `bd create` and global flags that take no value (`bd create --help`, bd 1.3.x). */
+/** `bd create` and global flags that take no value (`bd create --help`, bd 1.3.x; the same set on 1.4.0). */
 const BOOLEAN_LONG: Readonly<Record<string, true>> = {
   "--allow-empty-description": true,
   "--dry-run": true,
@@ -73,7 +73,7 @@ const SHORT_VALUE: Readonly<Record<string, string>> = {
   t: "--type",
   C: "--directory",
 }
-/** Long names bd 1.3.x accepts for the same flag; `--label` is a hidden alias of `--labels` (checked with `--dry-run`). */
+/** Long names bd 1.3.x and 1.4.0 accept for the same flag; `--label` is a hidden alias of `--labels` (checked with `--dry-run`). */
 const LONG_ALIASES: Readonly<Record<string, string>> = { "--label": "--labels" }
 /** Flags that choose the store, as the write lock reads them. */
 const SELECTORS = ["--directory", "--db", "--database"] as const

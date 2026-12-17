@@ -1,5 +1,5 @@
 {
-  "comment": "bd 1.3.4 `bd list --all --json --limit 0` snapshots of release-slice ledgers, each with the findings both analyses (shared/release-slices.ts and preflight.py) must return as [beadId, rule] pairs, in order.",
+  "comment": "bd 1.3.4 `bd list --all --json --limit 0` snapshots of release-slice ledgers (recorded on 1.3.4; every key in them is still emitted by 1.4.0), each with the findings both analyses (shared/release-slices.ts and preflight.py) must return as [beadId, rule] pairs, in order.",
   "cases": [
     {
       "name": "ledger",

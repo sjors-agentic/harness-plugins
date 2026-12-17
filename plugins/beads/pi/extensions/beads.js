@@ -5786,9 +5786,9 @@ async function checkBdVersionSupported(state, deps) {
   const [major, minor, patch, prerelease] = version;
   const rendered = `${major}.${minor}.${patch}`;
   if (prerelease)
-    return result("fail", `bd version ${rendered}-${prerelease} is a prerelease; stable 1.3.0 or later is required`);
-  if (major < 1 || major === 1 && minor < 3)
-    return result("fail", `bd version ${rendered} is older than stable 1.3.0`);
+    return result("fail", `bd version ${rendered}-${prerelease} is a prerelease; stable 1.4.0 or later is required`);
+  if (major < 1 || major === 1 && minor < 4)
+    return result("fail", `bd version ${rendered} is older than stable 1.4.0`);
   return result("pass", `bd version ${rendered} is stable and supported`);
 }
 async function loadInfo(state, deps) {

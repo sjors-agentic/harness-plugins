@@ -39,7 +39,7 @@ export function withoutInheritedPin<T extends Record<string, string | undefined>
 export type SessionStore = { store: string; chosenBy: "user" | "pin" }
 
 /**
- * The store a session in `cwd` opens, by bd 1.3.1's store-command order: a `BEADS_DIR` the user
+ * The store a session in `cwd` opens, by bd's store-command order (1.3.1, rechecked on 1.4.0): a `BEADS_DIR` the user
  * set (an inherited pin does not count), else the checkout's own `.beads` (or the primary
  * checkout's from a linked worktree), else the store an inherited `BEADS_DB` names.
  */

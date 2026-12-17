@@ -44,7 +44,7 @@ test("an absent option leaves existing store discovery unchanged", () => {
   expect(configuredStore({}, fixture())).toBeUndefined()
 })
 
-// bd 1.3.1 store commands, measured with `bd create` against real stores: `BEADS_DIR` first, then the
+// bd 1.3.1 store commands (rechecked on 1.4.0), measured with `bd create` against real stores: `BEADS_DIR` first, then the
 // `.beads` found from the working directory, and `BEADS_DB` only when none is found
 // (cmd/bd/main.go:1351 `FindBeadsDir`, then internal/beads/beads.go `FindDatabasePath`).
 describe("the store a bd store command opens without --db or -C", () => {

@@ -17,9 +17,11 @@
 # findings hold review open; no waits_for is needed.
 #
 # Each step carries a fixed `feature:<step>` label, so `bd ready --label feature:review`
-# lists every review waiting across features. bd before 1.4.0 does not fill variables into
-# labels, metadata or assignee (gastownhall/beads#5754, fixed in 1.4.0), so neither the
-# labels nor the metadata name the feature.
+# lists every review waiting across features. bd 1.4.0 fills variables into labels, metadata and
+# assignee (gastownhall/beads#5754), but the formula's only identifying var is `title`, a free-text
+# display name. A title with a comma breaks `bd list --label` queries, and one near 255 characters
+# exceeds the label limit and fails the pour, so no label carries it. Find one feature's steps
+# through its root: `bd list --parent <root>` or `bd mol show <root>`.
 #
 # The review loop lives in the review step's description, not in a bd `loop`: bd cooks a
 # conditional loop once and leaves its `until` to an external runtime it does not ship.
