@@ -1,3 +1,9 @@
+## trunk-dev [2.2.0](https://github.com/srobroek/harness-plugins/compare/trunk-dev--v2.1.5...trunk-dev--v2.2.0) (2026-12-17)
+
+### Features
+
+* **beads:** label steps from bd 1.4.0 vars and require bd 1.4.0 ([adb0ddd](https://github.com/srobroek/harness-plugins/commit/adb0dddc9cad41da156fab39ceee28cdd67bc08c))
+
 ## trunk-dev [2.1.5](https://github.com/srobroek/harness-plugins/compare/trunk-dev--v2.1.4...trunk-dev--v2.1.5) (2026-12-12)
 
 ## trunk-dev [2.1.4](https://github.com/srobroek/harness-plugins/compare/trunk-dev--v2.1.3...trunk-dev--v2.1.4) (2026-12-10)
