@@ -17,10 +17,11 @@
 # findings hold review open; no waits_for is needed.
 #
 # Each step carries a fixed `feature:<step>` label, so `bd ready --label feature:review`
-# lists every review waiting across features, and a `feature-name:{{title}}` label, so
-# `bd ready --label "feature-name:<title>"` lists one feature's steps. bd 1.4.0 fills variables
-# into labels, metadata and assignee (gastownhall/beads#5754); a label is at most 255
-# characters, so a title over about 240 characters fails the pour.
+# lists every review waiting across features. bd 1.4.0 fills variables into labels, metadata and
+# assignee (gastownhall/beads#5754), but the formula's only identifying var is `title`, a free-text
+# display name. A title with a comma breaks `bd list --label` queries, and one near 255 characters
+# exceeds the label limit and fails the pour, so no label carries it. Find one feature's steps
+# through its root: `bd list --parent <root>` or `bd mol show <root>`.
 #
 # The review loop lives in the review step's description, not in a bd `loop`: bd cooks a
 # conditional loop once and leaves its `until` to an external runtime it does not ship.
@@ -47,7 +48,7 @@ enum = ["yes", "no"]
 id = "design"
 title = "design {{title}}"
 type = "task"
-labels = ["feature:design", "feature-name:{{title}}"]
+labels = ["feature:design"]
 metadata = { execution_agent_type = "implementer-high" }
 description = "Decide the feature's technical design: components, interfaces, data and the risks to settle first. Record it on this bead or in the doc the project keeps designs in. When a plan already covers it (SpecKit plan.md, an ADR), close this step with a note naming that document."
 
@@ -57,7 +58,7 @@ title = "tests {{title}}"
 type = "task"
 needs = ["design"]
 condition = "{{tdd}} == yes"
-labels = ["feature:tests", "feature-name:{{title}}"]
+labels = ["feature:tests"]
 metadata = { execution_agent_type = "implementer" }
 description = "Write the feature's acceptance tests from its acceptance criteria before any implementation. Close this step when they run and fail for the missing behaviour, not for setup errors. Test tasks go under this step. Red-green inside each implement task still applies."
 
@@ -66,7 +67,7 @@ id = "implement"
 title = "implement {{title}}"
 type = "task"
 needs = ["design", "tests"]
-labels = ["feature:implement", "feature-name:{{title}}"]
+labels = ["feature:implement"]
 metadata = { execution_agent_type = "operator" }
 description = "The feature's tasks are children of this step, each routed by its own execution_agent_type: bd ready, bd update <id> --claim, bd close <id> --reason. This step does no work itself: close it after its last child closes."
 
@@ -75,7 +76,7 @@ id = "docs"
 title = "docs {{title}}"
 type = "task"
 needs = ["implement"]
-labels = ["feature:docs", "feature-name:{{title}}"]
+labels = ["feature:docs"]
 metadata = { execution_agent_type = "implementer" }
 description = "Bring the project's docs up to date with this change, not only the feature's own notes: README, docs/, AGENTS.md, skills and command help. Generated files such as CHANGELOG.md are out of scope. Close with a note listing the files changed, or why none needed a change."
 
@@ -84,7 +85,7 @@ id = "review"
 title = "review {{title}}"
 type = "task"
 needs = ["docs"]
-labels = ["feature:review", "feature-name:{{title}}"]
+labels = ["feature:review"]
 metadata = { execution_agent_type = "code-reviewer" }
 description = "Review the feature's code, tests and docs together against its acceptance criteria, in passes. Each pass: file every finding as a child of this step (bd create --parent <this step>) with execution_agent_type set to the agent that fixes it, usually implementer, and record the pass number with bd update <this step> --set-metadata review_pass=<N>. The fixes go back to those agents. A fix that changes behaviour the docs describe updates those docs in the same change, as the docs step defined them, and names the files on its finding. When every finding has closed, review again, docs included. Close this step after a pass that files no finding. After pass 3 with findings still open, stop and hand the step to the person."
 
@@ -94,7 +95,7 @@ title = "signoff {{title}}"
 type = "task"
 needs = ["review"]
 condition = "{{signoff}} == yes"
-labels = ["feature:signoff", "feature-name:{{title}}"]
+labels = ["feature:signoff"]
 description = "Human sign-off on the reviewed change before it lands. Show the person the change, the review verdict and the passes it took. Only bd gate resolve closes the gate, and only after the person approves."
 
 [steps.gate]
@@ -105,6 +106,6 @@ id = "deliver"
 title = "deliver {{title}}"
 type = "task"
 needs = ["review", "signoff"]
-labels = ["feature:deliver", "feature-name:{{title}}"]
+labels = ["feature:deliver"]
 metadata = { execution_agent_type = "shepherd" }
 description = "Land the feature as one change, as its delivery requirement says, and record merge_sha. When the PR's Flag: line names a flag, file its enable and remove tasks as children of the feature's epic before closing. Then close the feature's root."

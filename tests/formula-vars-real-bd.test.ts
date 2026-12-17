@@ -4,6 +4,8 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 
 // bd 1.4.0 fills `{{var}}` into step labels and metadata (gastownhall/beads#5754); 1.3.x left them literal.
+// A free-text title is not a safe label (a comma breaks `bd list --label`, 255 characters fails the pour), so only
+// the spec id of the speckit formulas is a label.
 // Pours the shipped formulas into a scratch embedded store with a real bd. Skipped without bd 1.4.0 or later.
 // Measured: one `bd init` plus two pours took about 6 s on an idle machine.
 setDefaultTimeout(60_000)
@@ -40,20 +42,20 @@ describe.skipIf(!supported)("shipped formulas against a real bd 1.4.0 or later",
   }
   const listed = (label: string): Issue[] => JSON.parse(bd(["list", "--all", "--limit", "0", "--label", label, "--json"]))
 
-  test("beads-feature steps carry the feature title in a label, and a pour fills it in", () => {
+  test("beads-feature pours a comma title and a 245-character title, and no label carries the title", () => {
     Bun.spawnSync(["git", "init", "-q"], { cwd: root, env })
     bd(["init", "--non-interactive", "--skip-hooks", "--skip-agents", "-p", "fm"])
     const formulas = path.join(root, ".beads", "formulas")
     mkdirSync(formulas, { recursive: true })
     cpSync(path.join(PLUGINS, "beads/common/formulas/beads-feature.formula.toml"), path.join(formulas, "beads-feature.formula.toml"))
     cpSync(path.join(PLUGINS, "speckit-beads/common/formulas/speckit-lean.formula.toml"), path.join(formulas, "speckit-lean.formula.toml"))
-    bd(["mol", "pour", "beads-feature", "--var", "title=Login flow: v2"])
-    const steps = listed("feature-name:Login flow: v2")
-    // design, tests, implement, docs, review, signoff and deliver, with the defaults tdd=yes and signoff=yes.
-    expect(steps.map((step) => step.labels?.find((label) => label.startsWith("feature:"))).sort()).toEqual(
-      ["design", "tests", "implement", "docs", "review", "signoff", "deliver"].map((id) => `feature:${id}`).sort(),
-    )
-    expect(steps.flatMap((step) => step.labels ?? []).some((label) => label.includes("{{"))).toBe(false)
+    bd(["mol", "pour", "beads-feature", "--var", "title=Login, page"])
+    bd(["mol", "pour", "beads-feature", "--var", `title=${"x".repeat(245)}`])
+    const steps = listed("feature:design")
+    expect(steps.length).toBe(2)
+    const labels = JSON.parse(bd(["list", "--all", "--limit", "0", "--json"])).flatMap((issue: Issue) => issue.labels ?? [])
+    expect(labels.some((label: string) => label.includes("{{") || label.includes("Login") || label.includes("xxx"))).toBe(false)
+    expect(listed("feature:review").length).toBe(2)
   })
 
   test("speckit-lean steps carry the spec id in a label, and a pour fills it in", () => {

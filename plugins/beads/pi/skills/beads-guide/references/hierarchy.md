@@ -95,10 +95,10 @@ runs the next pass.
 
 Every step has the label `feature:<step>`. For example,
 `bd ready --label feature:review` lists every review that waits, in every feature.
-Every step also has `feature-name:<title>`, filled from the `title` var (bd 1.4.0
-fills variables into labels, [gastownhall/beads#5754](https://github.com/gastownhall/beads/issues/5754)).
-`bd ready --label "feature-name:<title>"` lists one feature's steps. A label holds at most
-255 characters, so a title over about 240 characters fails the pour.
+bd 1.4.0 fills variables into labels, but no label names the feature. The formula's only
+identifying var is `title`, free text. A title with a comma makes `bd list --label` queries
+return nothing, and a title near 255 characters exceeds the label limit and fails the pour.
+To list one feature's steps, use its root: `bd list --parent <root>` or `bd mol show <root>`.
 
 ## Routing and assignee
 

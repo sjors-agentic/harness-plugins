@@ -44,8 +44,8 @@ describe("beads-feature", () => {
     expect((feature.steps.find((step) => step.id === "signoff") as { gate?: { type: string } }).gate).toEqual({ type: "human" })
   })
 
-  test("labels every step feature:<id> and, from the title var, feature-name:<title>", () => {
-    for (const step of feature.steps) expect(step.labels).toEqual([`feature:${step.id}`, "feature-name:{{title}}"])
+  test("labels every step feature:<id> and carries no var in a label, because a free-text title is not query-safe", () => {
+    for (const step of feature.steps) expect(step.labels).toEqual([`feature:${step.id}`])
   })
 
   test("routes every agent step to a shipped agent; review loops on findings; deliver files flag follow-ups", () => {
