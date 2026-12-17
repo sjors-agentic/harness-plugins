@@ -3565,7 +3565,7 @@ var PINS = {
   "@e18e/eslint-plugin": "0.8.1",
   ruff: "0.17.7",
   vulture: "2.16",
-  "import-linter": "2.17",
+  "import-linter": "2.18",
   lizard: "1.26.1",
   "golang.org/x/tools": "v0.54.0"
 };
