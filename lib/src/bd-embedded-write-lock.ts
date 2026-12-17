@@ -326,7 +326,8 @@ function registry(): Registry {
 /**
  * Verbs proven NOT to write, read from each verb's own `bd <verb> --help` on 1.3.1.
  * Rechecked on 1.4.0: every form here left the store's database files unchanged, except one: the first
- * `bd ready` in a freshly initialised store writes the Dolt journal index and manifest once (1.4.0; every
+ * `bd ready` in a freshly initialised store can write the Dolt journal index and manifest once (seen on
+ * bd 1.4.0 in some scratch stores; a second reviewer's fresh store changed only a metrics file; every
  * later call, and `list`, `blocked` and `info`, wrote nothing). No verb gained a write flag beyond
  * WRITE_FLAGS. `bd show <id>` still rewrites `.beads/last-touched`, a file outside the database.
  *

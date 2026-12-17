@@ -2411,6 +2411,10 @@ import { isAbsolute as isAbsolute9, resolve as resolve9 } from "path";
 // plugins/speckit-beads/opencode/src/spec-start.ts
 var APPROVAL_QUESTION = "Require routine human approval checkpoints for this spec/run? Yes or no.";
 var PROFILES = ["speckit-basic", "speckit-lean", "speckit-feature"];
+var SPEC_NUMBER_LENGTH = 4;
+var MAX_LABEL_LENGTH = 255;
+var SPEC_LABEL_PREFIX = "spec:";
+var MAX_NEW_SPEC_SLUG = MAX_LABEL_LENGTH - SPEC_LABEL_PREFIX.length - SPEC_NUMBER_LENGTH;
 function object(value) {
   if (value === null || typeof value !== "object" || Array.isArray(value))
     throw new Error("Expected a Beads JSON object");
@@ -2688,6 +2692,9 @@ async function startSpec(input, command) {
   let root = options.root ? issueList(await command(["show", options.root]))[0] : roots[0];
   if (options.root && (!root || root.spec_id !== options.spec || !isRunRoot(root)))
     throw new Error("Root does not belong to this spec");
+  const slugLength = options.spec.length - SPEC_NUMBER_LENGTH;
+  if (root === undefined && slugLength > MAX_NEW_SPEC_SLUG)
+    throw new Error(`Spec slug is ${slugLength} characters; a new run takes at most ${MAX_NEW_SPEC_SLUG} after the NNN- prefix, because every step carries the label spec:<id> and bd labels hold at most ${MAX_LABEL_LENGTH} characters. Shorten the slug. A run that already exists resumes under its old id.`);
   const { saved, mode: recordedMode } = recordedChoice(root, options.spec);
   const recorded = saved ?? (recordedMode === undefined ? undefined : inverse(recordedMode));
   if (recorded === "no" && requested === "yes")
@@ -3742,7 +3749,7 @@ var START_INPUT = {
     spec: {
       type: "string",
       pattern: "^[0-9]{3}-[a-z0-9-]+$",
-      description: "NNN-slug spec identity; optional on resume when root is given"
+      description: "NNN-slug spec identity; optional on resume when root is given. A new run takes a slug of at most 246 characters (the spec:<id> step label is capped at 255); an existing run resumes under any length"
     },
     workspace: { type: "string", description: "Repository root with .beads; defaults to the SpecKit workspace" },
     profile: { type: "string", enum: [...PROFILES], description: "default speckit-feature" },

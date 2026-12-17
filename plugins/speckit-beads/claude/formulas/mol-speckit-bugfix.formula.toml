@@ -23,7 +23,7 @@ type = "workflow"
 
 [vars.feature]
 required = true
-pattern = "^[0-9]{3}-[a-z0-9-]+$"
+pattern = "^[0-9]{3}-[a-z0-9-]{1,246}$"
 
 [[steps]]
 id = "bugfix-report"

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { Command } from "./spec-start.ts"
-import { startSpec } from "./spec-start.ts"
+import { MAX_NEW_SPEC_SLUG, startSpec } from "./spec-start.ts"
 
 const spec = "001-example"
 const options = { spec, workspace: "/unused" }
@@ -105,6 +105,44 @@ test("missing choice asks before creating any workflow", async () => {
     throw new Error("unexpected mutation")
   }
   expect(await startSpec(options, command)).toMatchObject({ status: "CHOICE_REQUIRED" })
+})
+
+describe("a new run's slug is bounded by the spec:<id> step label", () => {
+  const longSpec = (slug: number) => `001-${"a".repeat(slug)}`
+
+  test("the limit is 246 characters after NNN-, so spec:NNN-<slug> is 255", () => {
+    expect(MAX_NEW_SPEC_SLUG).toBe(246)
+    expect(`spec:${longSpec(MAX_NEW_SPEC_SLUG)}`.length).toBe(255)
+  })
+
+  test("a new run at the limit reaches the approval question", async () => {
+    const command: Command = async (args) => {
+      if (args[0] === "query") return []
+      throw new Error("unexpected mutation")
+    }
+    expect(await startSpec({ ...options, spec: longSpec(MAX_NEW_SPEC_SLUG) }, command)).toMatchObject({ status: "CHOICE_REQUIRED" })
+  })
+
+  test("a new run one over the limit is refused before the approval question, any write or the pour", async () => {
+    const log: string[][] = []
+    const command: Command = async (args) => {
+      log.push(args)
+      if (args[0] === "query") return []
+      throw new Error("unexpected mutation")
+    }
+    await expect(startSpec({ ...options, spec: longSpec(MAX_NEW_SPEC_SLUG + 1) }, command)).rejects.toThrow("at most 246")
+    expect(log.every((args) => args[0] === "query")).toBe(true)
+  })
+
+  test("an existing run over the limit still resumes", async () => {
+    const id = longSpec(MAX_NEW_SPEC_SLUG + 1)
+    const root = { ...runRoot({ spec_dir: `specs/${id}`, human_approvals: "no", autonomous: "yes" }), spec_id: id }
+    const command: Command = async (args) => {
+      if (args[0] === "query" || args[0] === "show") return [root]
+      throw new Error("unexpected mutation")
+    }
+    expect(await startSpec({ ...options, spec: id }, command)).toMatchObject({ status: "READY", root: "run", humanApprovals: "no" })
+  })
 })
 
 test("resume reuses recorded choice without mutation", async () => {

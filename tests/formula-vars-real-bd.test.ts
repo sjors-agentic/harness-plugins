@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test"
+import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from "bun:test"
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -42,13 +42,24 @@ describe.skipIf(!supported)("shipped formulas against a real bd 1.4.0 or later",
   }
   const listed = (label: string): Issue[] => JSON.parse(bd(["list", "--all", "--limit", "0", "--label", label, "--json"]))
 
-  test("beads-feature pours a comma title and a 245-character title, and no label carries the title", () => {
+  // One scratch store for the file. Each test pours its own formula with its own vars and reads back only what
+  // it poured, so any test runs alone (`bun test -t '<name>'`) and in any order.
+  beforeAll(() => {
     Bun.spawnSync(["git", "init", "-q"], { cwd: root, env })
     bd(["init", "--non-interactive", "--skip-hooks", "--skip-agents", "-p", "fm"])
     const formulas = path.join(root, ".beads", "formulas")
     mkdirSync(formulas, { recursive: true })
-    cpSync(path.join(PLUGINS, "beads/common/formulas/beads-feature.formula.toml"), path.join(formulas, "beads-feature.formula.toml"))
-    cpSync(path.join(PLUGINS, "speckit-beads/common/formulas/speckit-lean.formula.toml"), path.join(formulas, "speckit-lean.formula.toml"))
+    for (const file of ["beads/common/formulas/beads-feature.formula.toml", "speckit-beads/common/formulas/speckit-lean.formula.toml"])
+      cpSync(path.join(PLUGINS, file), path.join(formulas, path.basename(file)))
+  })
+
+  const pourLean = (feature: string) =>
+    Bun.spawnSync(
+      ["bd", "mol", "pour", "speckit-lean", "--var", `feature=${feature}`, "--var", "autonomous=no", "--var", `title=${feature} (speckit-lean)`],
+      { cwd: root, env, stdout: "pipe", stderr: "pipe" },
+    )
+
+  test("beads-feature pours a comma title and a 245-character title, and no label carries the title", () => {
     bd(["mol", "pour", "beads-feature", "--var", "title=Login, page"])
     bd(["mol", "pour", "beads-feature", "--var", `title=${"x".repeat(245)}`])
     const steps = listed("feature:design")
@@ -59,9 +70,18 @@ describe.skipIf(!supported)("shipped formulas against a real bd 1.4.0 or later",
   })
 
   test("speckit-lean steps carry the spec id in a label, and a pour fills it in", () => {
-    bd(["mol", "pour", "speckit-lean", "--var", "feature=001-demo", "--var", "autonomous=no", "--var", "title=001-demo (speckit-lean)"])
+    expect(pourLean("001-demo").exitCode).toBe(0)
     const steps = listed("spec:001-demo")
     expect(steps.length).toBeGreaterThan(10)
     expect(steps.every((step) => (step.labels ?? []).some((label) => label.startsWith("speckit:")))).toBe(true)
+  })
+
+  test("speckit-lean pours a 246-character slug, whose spec:<id> label is 255 characters, and refuses 247", () => {
+    const atLimit = `002-${"a".repeat(246)}`
+    expect(`spec:${atLimit}`.length).toBe(255)
+    expect(pourLean(atLimit).exitCode).toBe(0)
+    expect(listed(`spec:${atLimit}`).length).toBeGreaterThan(10)
+    const over = pourLean(`003-${"a".repeat(247)}`)
+    expect(over.exitCode).not.toBe(0)
   })
 })
