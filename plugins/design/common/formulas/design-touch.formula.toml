@@ -120,7 +120,7 @@ skill_hints = "design-md"
 id = "verify-surface"
 title = "VERIFY {{surface}} on real viewports"
 type = "task"
-needs = ["build-states", "update-design-md"]
+needs = ["build-states"]
 labels = ["design", "phase:verify"]
 description = """
 Run the ui-review skill against {{surface}}. Drive the real surface: the browser
@@ -186,3 +186,10 @@ Another round of visual intent bonds mol-design-iterate onto this step.
 [steps.gate]
 type = "human"
 timeout = "72h"
+
+# A kept step may not name a step its condition drops: bd 1.4.0 fails the pour. A branch
+# rule waits on update-design-md only when want_design_md keeps it, and goes around it otherwise.
+[[compose.branch]]
+from = "build-states"
+steps = ["update-design-md"]
+join = "verify-surface"
