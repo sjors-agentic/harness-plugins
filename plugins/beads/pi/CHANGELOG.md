@@ -1,3 +1,9 @@
+## beads [2.10.1](https://github.com/srobroek/harness-plugins/compare/beads--v2.10.0...beads--v2.10.1) (2026-12-17)
+
+### Bug Fixes
+
+* **beads:** pour optional-step formulas on bd 1.4.0 ([f598ac6](https://github.com/srobroek/harness-plugins/commit/f598ac6f15ca89a0bcf7ec5e9d91bd32c2bcbec3))
+
 ## beads [2.10.0](https://github.com/srobroek/harness-plugins/compare/beads--v2.9.0...beads--v2.10.0) (2026-12-17)
 
 ### Features
