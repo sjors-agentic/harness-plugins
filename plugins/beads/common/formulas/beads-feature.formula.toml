@@ -66,7 +66,7 @@ description = "Write the feature's acceptance tests from its acceptance criteria
 id = "implement"
 title = "implement {{title}}"
 type = "task"
-needs = ["design", "tests"]
+needs = ["design"]
 labels = ["feature:implement"]
 metadata = { execution_agent_type = "operator" }
 description = "The feature's tasks are children of this step, each routed by its own execution_agent_type: bd ready, bd update <id> --claim, bd close <id> --reason. This step does no work itself: close it after its last child closes."
@@ -105,7 +105,19 @@ type = "human"
 id = "deliver"
 title = "deliver {{title}}"
 type = "task"
-needs = ["review", "signoff"]
+needs = ["review"]
 labels = ["feature:deliver"]
 metadata = { execution_agent_type = "shepherd" }
 description = "Land the feature as one change, as its delivery requirement says, and record merge_sha. When the PR's Flag: line names a flag, file its enable and remove tasks as children of the feature's epic before closing. Then close the feature's root."
+
+# A kept step may not name a step its condition drops: bd 1.4.0 fails the pour. A branch
+# rule waits on an optional step only when the pour keeps it, and goes around it otherwise.
+[[compose.branch]]
+from = "design"
+steps = ["tests"]
+join = "implement"
+
+[[compose.branch]]
+from = "review"
+steps = ["signoff"]
+join = "deliver"

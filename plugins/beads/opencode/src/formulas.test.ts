@@ -8,7 +8,7 @@ const dir = mkdtempSync(join(tmpdir(), "beads-formulas-"))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
 type Step = { id: string; title: string; needs?: string[]; condition?: string; labels?: string[]; description?: string; metadata?: Record<string, unknown> }
-type Formula = { formula: string; vars: Record<string, { default?: string; required?: boolean; enum?: string[] }>; steps: Step[] }
+type Formula = { formula: string; vars: Record<string, { default?: string; required?: boolean; enum?: string[] }>; steps: Step[]; compose?: { branch?: { from: string; steps: string[]; join: string }[] } }
 
 const shipped = readdirSync(FORMULAS_DIR).filter((file) => file.endsWith(".formula.toml"))
 const feature = Bun.TOML.parse(readFileSync(join(FORMULAS_DIR, "beads-feature.formula.toml"), "utf8")) as Formula
@@ -21,16 +21,22 @@ test("ships exactly the formulas beads_formulas installs, each named for its fil
 describe("beads-feature", () => {
   test("runs design, tests, implement, docs, review, signoff, deliver in that order", () => {
     expect(feature.steps.map((step) => step.id)).toEqual(["design", "tests", "implement", "docs", "review", "signoff", "deliver"])
+    // A kept step may not need a step its condition drops (bd 1.4.0 fails the pour), so the
+    // optional steps join the order through branch rules, not through `needs`.
     const needs = Object.fromEntries(feature.steps.map((step) => [step.id, step.needs ?? []]))
     expect(needs).toEqual({
       design: [],
       tests: ["design"],
-      implement: ["design", "tests"],
+      implement: ["design"],
       docs: ["implement"],
       review: ["docs"],
       signoff: ["review"],
-      deliver: ["review", "signoff"],
+      deliver: ["review"],
     })
+    expect(feature.compose?.branch).toEqual([
+      { from: "design", steps: ["tests"], join: "implement" },
+      { from: "review", steps: ["signoff"], join: "deliver" },
+    ])
   })
 
   test("tests and signoff are conditional, each on its own var, which defaults to yes", () => {

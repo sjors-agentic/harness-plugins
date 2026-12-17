@@ -489,7 +489,7 @@ skill_hints = "design-md"
 id = "system-approval"
 title = "ACCEPT gate: human approval of the system"
 type = "task"
-needs = ["fix-round", "document-system"]
+needs = ["fix-round"]
 labels = ["design", "phase:gate"]
 description = """
 Present the whole chain for approval: the schema gate result, the theme and
@@ -507,3 +507,10 @@ gate. An approved additional round bonds mol-design-iterate onto this step.
 [steps.gate]
 type = "human"
 timeout = "72h"
+
+# A kept step may not name a step its condition drops: bd 1.4.0 fails the pour. A branch
+# rule waits on document-system only when want_design_md keeps it, and goes around it otherwise.
+[[compose.branch]]
+from = "fix-round"
+steps = ["document-system"]
+join = "system-approval"
