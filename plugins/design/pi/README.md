@@ -162,7 +162,7 @@ Detector findings are a coarse corroborating signal: HTML-engine findings can ca
 
 Install them with the `design_setup` tool, or copy `formulas/*.formula.toml` into
 `<repo>/.beads/formulas/` (or `~/.beads/formulas/`) yourself; `bd formula list` then
-shows them. They need bd 1.3 and the beads plugin.
+shows them. They need bd 1.4 and the beads plugin.
 
 Three tiers are poured, one molecule per piece of work:
 

@@ -37,4 +37,4 @@ In run 4, Haiku first marked both status findings `uncertain`, because the fixtu
 
 Each run's auditors finished in about two minutes in parallel, and the strong-tier spec auditor was the slowest. APPLY on run 1 committed 8 batch lines and 3 single commands. A re-scan then showed only the rejected and report-only findings.
 
-Limits: the seed is small and its defects are unambiguous, so 100% here does not predict precision on a real ledger. bd 1.3.4 refuses cycles and blocks on an ancestor at import time, so those checks run only in unit tests.
+Limits: the seed is small and its defects are unambiguous, so 100% here does not predict precision on a real ledger. bd 1.3.4 refused cycles and blocks on an ancestor at import time, and bd 1.4.0 refuses them at `bd dep add` (rechecked), so those checks run only in unit tests. The results above are the 2026-12-01 runs on 1.3.4; they were not rerun on 1.4.0.

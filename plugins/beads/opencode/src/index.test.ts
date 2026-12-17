@@ -401,7 +401,7 @@ describe("shell create.before", () => {
     expect(pinnedEnvironment("/x", {}, () => undefined)).toEqual({})
   })
 
-  // bd 1.3.1 store commands read BEADS_DB only when no `.beads` is found from the working directory.
+  // bd 1.3.1 and 1.4.0 store commands read BEADS_DB only when no `.beads` is found from the working directory.
   test("an inherited BEADS_DB yields to the checkout's store: the shell is pinned to that store", () => {
     expect(shellPin("/x", { BEADS_DB: "/q/.beads/beads.db" }, () => "/p")).toBe("/p")
   })
@@ -496,10 +496,10 @@ describe("execute.after on shell", () => {
   const GENERATED = "opencode/testhost/ses_root/general/ses_child"
 
   /**
-   * A stand-in `bd` on PATH that prints what bd 1.3.1 prints for a claim: `✓ Updated issue: X — title`
+   * A stand-in `bd` on PATH that prints what bd 1.3.1 and 1.4.0 print for a claim: `✓ Updated issue: X — title`
    * as text, a JSON array of the leased issue with `--json`, and on a lost claim `issue already claimed
    * by <actor>` (JSON: an `error`/`failed` object) with exit 1. It logs `BEADS_DIR` and argv per call.
-   * Its ledger follows bd 1.3.1's store-command order: `BEADS_DIR`, then `./.beads`, then `BEADS_DB`.
+   * Its ledger follows bd 1.3.1 and 1.4.0's store-command order: `BEADS_DIR`, then `./.beads`, then `BEADS_DB`.
    */
   const FAKE_BD = `#!/bin/sh
 if [ "\${1:-}" = -C ] && [ "\${3:-}" = where ]; then cd "$2" || exit 1; shift 2; fi

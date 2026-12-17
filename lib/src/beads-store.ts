@@ -88,7 +88,7 @@ function repositoryState(cwd: string): "present" | "absent" | "unknown" {
 }
 
 /**
- * bd 1.3.1 `hasBeadsProjectFiles` (internal/beads/beads.go:683): metadata.json, config.yaml, dolt/,
+ * bd 1.3.1 `hasBeadsProjectFiles` (internal/beads/beads.go:683; the file rule was rechecked on 1.4.0 with `bd where`): metadata.json, config.yaml, dolt/,
  * embeddeddolt/ or a `*.db` file whose name does not contain `.backup` and is not `vc.db`.
  * Only a local check: the lock uses it to decide whether a store it already has needs locking.
  */
@@ -146,7 +146,7 @@ export const bdWhere: StoreResolver = (cwd, env, selectors = []) => {
     throw new StoreUnresolvedError(`bd where ${result.status === 0 ? "printed output that is not JSON" : `exited ${result.status}`} in ${cwd}`)
   }
   if (typeof parsed !== "object" || parsed === null) throw new StoreUnresolvedError(`bd where printed unexpected JSON in ${cwd}`)
-  // bd 1.3.4 exits 1 with this JSON on stdout when there is no ledger; a documented answer, not a failure.
+  // bd 1.3.4 and 1.4.0 exit 1 with this JSON on stdout when there is no ledger; a documented answer, not a failure.
   if ((parsed as { error?: unknown }).error === "no_beads_directory") return undefined
   if (result.status !== 0) throw new StoreUnresolvedError(`bd where failed in ${cwd} (exit ${result.status})`)
   const answer = parsed as { path?: unknown; error?: unknown }
@@ -224,7 +224,7 @@ export function strictSessionPinFor(
   if (common === undefined) return undefined
   const found = selectors.length === 0 ? resolver(cwd, env) : resolver(cwd, env, selectors)
   // bd's answer is the store a write lands in, so it is returned as given, even inside a linked
-  // worktree: bd 1.3.4 picks the worktree's own `.beads` when that holds a real database.
+  // worktree: bd 1.3.4 and 1.4.0 pick the worktree's own `.beads` when that holds a real database.
   if (found !== undefined) return found
   // bd found nothing (`no_beads_directory`): only then fall back to the checkout's own or the primary's.
   if (common !== cwd && common.endsWith("/.git")) {
@@ -251,7 +251,7 @@ export function storeFromBeadsDb(value: string, cwd: string): string {
 }
 
 /**
- * The store a bd 1.3.1 store command (`bd create`, `bd update`, `bd list`) opens from `cwd` when it
+ * The store a bd 1.3.1 or 1.4.0 store command (`bd create`, `bd update`, `bd list`) opens from `cwd` when it
  * names none with `--db` or `-C`: `BEADS_DIR`, then the `.beads` found from `cwd` (`walkUp`), then
  * `BEADS_DB` only when none is found (cmd/bd/main.go `FindBeadsDir`, then `FindDatabasePath`).
  */

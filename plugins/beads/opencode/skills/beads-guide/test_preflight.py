@@ -208,6 +208,20 @@ class BeadsPreflightRegressionTests(unittest.TestCase):
             result = preflight.check_remote_sync({"timeout_seconds": 1})
         self.assertNotEqual(result["status"], "pass")
 
+    def test_only_a_stable_bd_1_4_0_or_later_is_supported(self) -> None:
+        def status(version: str) -> str:
+            command = preflight.CommandResult(0, f"bd version {version}\n", "")
+            with patch.object(preflight.shutil, "which", return_value="/usr/bin/bd"), patch.object(
+                preflight, "run_bd", return_value=command
+            ):
+                return preflight.check_bd_version_supported({"timeout_seconds": 1})["status"]
+
+        self.assertEqual(status("1.3.4"), "fail")
+        self.assertEqual(status("1.4.0-rc.4"), "fail")
+        self.assertEqual(status("1.4.0 (98652e20e)"), "pass")
+        self.assertEqual(status("1.4.1"), "pass")
+        self.assertEqual(status("2.0.0"), "pass")
+
     def test_successful_version_without_semantic_version_fails(self) -> None:
         command = preflight.CommandResult(0, "bd development build", "")
         with patch.object(preflight.shutil, "which", return_value="/usr/bin/bd"), patch.object(

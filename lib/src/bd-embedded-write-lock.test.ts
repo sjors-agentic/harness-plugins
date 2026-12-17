@@ -1159,7 +1159,7 @@ describe("compound commands", () => {
     )
   })
 
-  test("classifies only verified bd 1.3.1 read forms as reads", () => {
+  test("classifies only verified bd 1.3.1 and 1.4.0 read forms as reads", () => {
     const stores = (command: string) => embeddedWriteTargets(command, root, { BEADS_DIR: store })
     // `bd dep show -b X` is the parent `bd dep <id> --blocks` form; `bd comment list` comments on `list`.
     for (const command of ["bd dep show -b bd-2", "bd comment list", "bd orphans $FLAGS", "bd epic list"]) {
@@ -1170,7 +1170,7 @@ describe("compound commands", () => {
     }
   })
 
-  // Each read form below was run against a scratch embedded store on bd 1.3.1 and left every
+  // Each read form below was run against a scratch embedded store on bd 1.3.1 and 1.4.0 and left every
   // file of the store byte-identical; their `--help` text calls them list/show/status.
   test.each([
     "bd dolt status",
@@ -1789,8 +1789,8 @@ describe("who chose the ledger a write lands in", () => {
   )
 })
 
-describe("bd 1.3.1's store order for a write, with BEADS_DB inherited", () => {
-  // Measured on bd 1.3.1 with real stores. Store commands open `--db`, then `BEADS_DIR`, then the
+describe("bd 1.3.1 and 1.4.0's store order for a write, with BEADS_DB inherited", () => {
+  // Measured on bd 1.3.1 and rechecked on 1.4.0 with real stores. Store commands open `--db`, then `BEADS_DIR`, then the
   // `.beads` found from the working directory, then `BEADS_DB` only when none is found. Commands that
   // skip store init (`bd where`, `bd dolt set`, `bd init`, ...) read `BEADS_DB` and `BD_DB` before
   // `BEADS_DIR` (cmd/bd/main.go `selectedNoDBBeadsDir`).

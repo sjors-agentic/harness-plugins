@@ -63,7 +63,7 @@ skill listing, its agents in the `@` picker, and its tools in a Code Mode `searc
 | OpenCode 2.1.4 or later | every plugin |
 | `git` | trunk-dev, worktrunk, subagent-worktree, delivery, beads |
 | `bun` | beads (write-lock runner), trunk-dev flag cleanup |
-| `bd` 1.3 or later | beads, speckit-beads, design formulas, journeys formulas, trunk-dev flag cleanup |
+| `bd` 1.4 or later | beads, speckit-beads, design formulas, journeys formulas, trunk-dev flag cleanup |
 | `wt` (Worktrunk) | worktrunk, subagent-worktree merges |
 | `gh` (signed in) and a throwaway GitHub repo | delivery landing, trunk-dev PR advisories, agent-reviewer `pr-reviewer` |
 | `chezmoi` with at least one managed file | chezmoi |

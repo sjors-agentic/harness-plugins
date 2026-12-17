@@ -12,6 +12,7 @@ import {
   type CommandResult,
   checkActorIdentity,
   checkBdAvailable,
+  checkBdVersionSupported,
   checkReadyWork,
   checkReleaseSlices,
   checkRemoteSync,
@@ -209,6 +210,16 @@ describe("beads preflight, as test_preflight.py", () => {
     )
   })
 
+  test("only a stable bd 1.4.0 or later is supported", async () => {
+    const supported = async (version: string) =>
+      (await checkBdVersionSupported({ timeoutSeconds: 1 }, always(commandResult(0, `bd version ${version}\n`, "")))).status
+    expect(await supported("1.3.4")).toBe("fail")
+    expect(await supported("1.4.0-rc.4")).toBe("fail")
+    expect(await supported("1.4.0 (98652e20e)")).toBe("pass")
+    expect(await supported("1.4.1")).toBe("pass")
+    expect(await supported("2.0.0")).toBe("pass")
+  })
+
   test("a successful version without a semantic version fails", async () => {
     const outcome = await checkBdAvailable({ timeoutSeconds: 1 }, always(commandResult(0, "bd development build", "")))
     expect(outcome.status).toBe("fail")
@@ -233,7 +244,7 @@ describe("beads preflight report", () => {
     const deps = fake(
       (command) => {
         const line = command.join(" ")
-        if (line === "bd --version") return commandResult(0, "bd version 1.3.1 (c1c4b642a)\n", "")
+        if (line === "bd --version") return commandResult(0, "bd version 1.4.0 (98652e20e)\n", "")
         if (line === "bd info --json")
           return commandResult(0, JSON.stringify({ mode: "embedded", database_path: "/r/.beads/x", config: { issue_prefix: "r" } }), "")
         if (line === "bd ready --json") return commandResult(0, "[]", "")

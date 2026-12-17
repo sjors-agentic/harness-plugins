@@ -5,7 +5,7 @@ type ActorVar = (typeof ACTOR_VARS)[number]
 
 /**
  * Global flags of `bd` itself that consume the next word, read from `bd --help`
- * on 1.3.0. A missing entry is not cosmetic: the parser would take the flag's
+ * on 1.3.0 (the same list on 1.4.0). A missing entry is not cosmetic: the parser would take the flag's
  * VALUE for the verb, so `bd --database x close y` would look like verb `x`.
  */
 const VALUE_FLAGS = new Set([
@@ -660,7 +660,7 @@ function variableActor(invocation: BdInvocation, variable: ActorVar, env: NodeJS
  * The ONE actor this invocation will really write under, or `null` when it has none or the gate
  * cannot name it.
  *
- * Measured against bd 1.3.0: an explicit `--actor` flag wins, followed by
+ * Measured against bd 1.3.0 and rechecked on 1.4.0: an explicit `--actor` flag wins, followed by
  * BEADS_ACTOR (command-local assignment, exported assignment, then ambient
  * environment), and finally BD_ACTOR with the same source precedence.
  */

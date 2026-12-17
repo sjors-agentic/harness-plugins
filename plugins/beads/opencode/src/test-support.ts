@@ -16,7 +16,7 @@ export function gateDeps(overrides: Partial<ShellGateDeps> = {}): ShellGateDeps 
   }
 }
 
-/** What bd 1.3.1 prints for `--json` after a claim succeeds: one issue object per bead, leased to its assignee. */
+/** What bd 1.3.1 and 1.4.0 print for `--json` after a claim succeeds: one issue object per bead, leased to its assignee. */
 export function claimJson(held: Record<string, string>): string {
   return JSON.stringify(
     Object.entries(held).map(([id, assignee]) => ({

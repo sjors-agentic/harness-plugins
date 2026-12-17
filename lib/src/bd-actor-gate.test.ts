@@ -66,7 +66,7 @@ describe("actorValues / environmentForInput", () => {
     expect(actorValues("BEADS_ACTOR=omp/Inline/canonical bd close x", { BD_ACTOR: "omp/Main/legacy" })).toEqual([
       "omp/Inline/canonical",
     ])
-    // bd 1.3 gives BEADS_ACTOR precedence even over a command-local BD_ACTOR.
+    // bd 1.3 and 1.4.0 give BEADS_ACTOR precedence even over a command-local BD_ACTOR.
     expect(actorValues("BD_ACTOR=omp/Inline/legacy bd close x", { BEADS_ACTOR: "omp/Main/canonical" })).toEqual([
       "omp/Main/canonical",
     ])

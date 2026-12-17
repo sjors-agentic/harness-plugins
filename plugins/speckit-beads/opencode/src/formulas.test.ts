@@ -33,6 +33,13 @@ test.each(["speckit-basic", "speckit-lean", "speckit-feature"])(
   },
 )
 
+test.each(readdirSync(formulas).filter((file) => file.endsWith(".formula.toml")))(
+  "%s labels every step spec:{{feature}} after its fixed labels, so bd ready --label spec:<id> lists one spec",
+  (file) => {
+    for (const step of steps(file)) expect(step.labels?.at(-1)).toBe("spec:{{feature}}")
+  },
+)
+
 test("community extension steps retain their work and checks when setup skips the extension", () => {
   const extensionCommand = /\/speckit\.(bugfix|refine|iterate|fix-findings|critique|security-review|qa|cleanup|retro)\b/
   const extensionSteps = readdirSync(formulas)

@@ -78,7 +78,7 @@ describe("startup gate reads with an inherited BEADS_DB", () => {
     return { root, own: join(root, ".beads"), other: join(root, "other", ".beads") }
   }
 
-  test("a read pins the checkout's own store: bd 1.3.1 ignores BEADS_DB when a .beads is found", () => {
+  test("a read pins the checkout's own store: bd 1.3.1 and 1.4.0 ignore BEADS_DB when a .beads is found", () => {
     const { root, own, other } = fixture()
     try {
       expect(lifecycleBdEnvironment(root, { BEADS_DB: join(other, "beads.db") }).BEADS_DIR).toBe(own)

@@ -4,6 +4,10 @@
 Ported from the Oh My Pi `beads` plugin in
 [omp-plugins](https://github.com/srobroek/omp-plugins).
 
+Requires `bd` 1.4.0 or later; the beads preflight (`bd-version-supported`) fails on an older
+client or a prerelease. Installing 1.4.0 over a store that an older `bd` created needs the
+operator's one-way migration consent first (see the beads-guide pitfalls).
+
 ## What it does
 
 The plugin refuses no command because of policy. It does not refuse a `bd close`, a
@@ -217,7 +221,7 @@ The plugin follows `session.execution.*` events (`ctx.event.subscribe`). Every
 message it sends is a `session.synthetic` with `metadata.source: "srobroek.beads"`.
 
 - **Claim tracking.** The plugin tracks a claim only when it knows the ledger and the outcome.
-  It resolves the ledger once, in bd 1.3.1's order for store commands such as `bd update` and
+  It resolves the ledger once, in bd's order (1.3.1, rechecked on 1.4.0) for store commands such as `bd update` and
   `bd create`: `--db`, then `BEADS_DIR`, then the `.beads` found from the directory (the session
   pin), then `BEADS_DB` only when no `.beads` is found. A `BEADS_DB` that is a `.beads` directory
   names that store; any other value, such as a database file, selects the directory that holds

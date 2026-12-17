@@ -38,7 +38,7 @@
 ## A claimed bead is back in `bd ready`
 
 - **Symptom:** `bd show <id>` reports `open` with no assignee for a bead you claimed, or `bd heartbeat <id>` fails.
-- **Cause:** A claim holds a five-minute lease. The plugin renews it while the session runs, but only for a claim it tracks: one plain `bd update <id> --claim` or `bd claim <id>` command with no `;`, `&&`, pipe or subshell and no ledger selector or `BEADS_DB`-style variable. A claim run any other way is not tracked, and its result says so. In an idle session the lease lapses, and `bd reclaim` returns the bead to ready. This behavior is correct.
+- **Cause:** A claim holds a five-minute lease. The plugin renews it while the session runs, but only for a claim it tracks: one plain `bd update <id> --claim` command with no `;`, `&&`, pipe or subshell and no ledger selector or `BEADS_DB`-style variable. A claim run any other way is not tracked, and its result says so. In an idle session the lease lapses, and `bd reclaim` returns the bead to ready. This behavior is correct.
 - **Fix:** Run `bd show <id>`. If no other actor holds the bead, claim it again with `bd update <id> --claim`.
 
 ## A stub drifted from its contract
@@ -86,7 +86,7 @@
 ## A stub count reads zero for a list of statuses
 
 - **Symptom:** `bd count --label stub --status open,in_progress` prints `0`, but `bd list` with the same filters lists stub beads.
-- **Cause:** In bd 1.3.1, `bd count` returns 0 for a comma-separated status list. `bd count --status open` alone counts correctly. Upstream: [gastownhall/beads#8502](https://github.com/gastownhall/beads/issues/8502).
+- **Cause:** In bd 1.3.1 and again in 1.4.0 (rechecked), `bd count` returns 0 for a comma-separated status list. `bd count --status open` alone counts correctly. Upstream: [gastownhall/beads#8502](https://github.com/gastownhall/beads/issues/8502).
 - **Fix:** Count with `bd list --label stub --status open,in_progress,blocked,deferred --limit 0 --json | jq length`. The `--limit 0` lifts the default cap of 50 results.
 
 ## Nest a molecule under an epic that blocks on one of its steps
@@ -110,5 +110,11 @@
 ## A check found nothing in a ledger that has the defect
 
 - **Symptom:** `bd find-duplicates` or `bd dep cycles` output is empty although a known duplicate, cycle or block on an ancestor exists; the scan shows no `duplicates:similar`, `deps:cycle` or `deps:blocks-own-ancestor` candidate.
-- **Cause:** bd 1.3.4 refuses cycles and ancestor blocks at write time (`bd import` skips them with a warning), so only older ledgers hold them. `bd duplicates` matches identical content only; similar titles go through `bd find-duplicates` at its 0.5 threshold.
+- **Cause:** bd 1.4.0 refuses cycles and ancestor blocks at write time (`bd dep add` fails; rechecked), so only older ledgers hold them. bd 1.3.4 also made `bd import` skip them with a warning; that was not rechecked on 1.4.0. `bd duplicates` matches identical content only; similar titles go through `bd find-duplicates` at its 0.5 threshold (rechecked on 1.4.0).
 - **Fix:** Check the scan's `warnings` for a failed bd command first. For a known pair, run `bd find-duplicates --threshold 0.3` and compare.
+
+## bd refuses a ledger that an older bd created
+
+- **Symptom:** After bd 1.4.0 is installed, a command on an existing ledger, a read included, is refused. The message names `bd migrate schema` and often a consent variable such as `BD_ALLOW_MIGRATE`.
+- **Cause:** bd 1.4.0 moves a ledger to a new schema, one way: no bd 1.3.x or older can use it afterwards, and a ledger that other clones or clients share needs a plan first (the bd 1.4.0 release notes, "Before you install"). bd refuses until the operator consents.
+- **Fix:** Stop work on that ledger and report the refusal text. Never run `bd migrate schema`, `bd migrate --force` or `bd migrate schema --force`, and never set `BD_ALLOW_MIGRATE` or `BD_ALLOW_REMOTE_MIGRATE` in a shell, an env file or a script. The decision, the backup and the order of upgrades across every client of the ledger are the operator's.
