@@ -1,3 +1,9 @@
+## delivery [1.5.0](https://github.com/srobroek/harness-plugins/compare/delivery--v1.4.5...delivery--v1.5.0) (2026-12-17)
+
+### Features
+
+* **beads:** label steps from bd 1.4.0 vars and require bd 1.4.0 ([adb0ddd](https://github.com/srobroek/harness-plugins/commit/adb0dddc9cad41da156fab39ceee28cdd67bc08c))
+
 ## delivery [1.4.5](https://github.com/srobroek/harness-plugins/compare/delivery--v1.4.4...delivery--v1.4.5) (2026-12-12)
 
 ## delivery [1.4.4](https://github.com/srobroek/harness-plugins/compare/delivery--v1.4.3...delivery--v1.4.4) (2026-12-11)
