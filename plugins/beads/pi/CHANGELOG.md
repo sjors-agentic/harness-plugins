@@ -1,3 +1,9 @@
+## beads [2.10.0](https://github.com/srobroek/harness-plugins/compare/beads--v2.9.0...beads--v2.10.0) (2026-12-17)
+
+### Features
+
+* **beads:** label steps from bd 1.4.0 vars and require bd 1.4.0 ([adb0ddd](https://github.com/srobroek/harness-plugins/commit/adb0dddc9cad41da156fab39ceee28cdd67bc08c))
+
 ## beads [2.9.0](https://github.com/srobroek/harness-plugins/compare/beads--v2.8.1...beads--v2.9.0) (2026-12-12)
 
 ### Features
