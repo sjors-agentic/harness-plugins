@@ -8,7 +8,7 @@
     "url": "git+https://github.com/srobroek/harness-plugins.git"
   },
   "engines": {
-    "node": ">=24.10"
+    "node": ">=26.13"
   },
   "workspaces": [
     "lib",
