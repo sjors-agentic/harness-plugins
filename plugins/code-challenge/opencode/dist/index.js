@@ -3566,7 +3566,7 @@ var PINS = {
   ruff: "0.17.7",
   vulture: "2.16",
   "import-linter": "2.18",
-  lizard: "1.26.1",
+  lizard: "1.26.2",
   "golang.org/x/tools": "v0.54.0"
 };
 function pinOf(pkg) {
