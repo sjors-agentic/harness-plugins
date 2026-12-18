@@ -22,7 +22,7 @@ export const PINS: Record<string, string> = {
   // renovate: datasource=pypi depName=import-linter
   "import-linter": "2.18",
   // renovate: datasource=pypi depName=lizard
-  lizard: "1.26.1",
+  lizard: "1.26.2",
   // renovate: datasource=go depName=golang.org/x/tools
   "golang.org/x/tools": "v0.54.0",
 }
