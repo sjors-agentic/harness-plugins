@@ -9,7 +9,7 @@
       },
       "devDependencies": {
         "@anolilab/multi-semantic-release": "4.6.4",
-        "@anthropic-ai/claude-code": "2.1.346",
+        "@anthropic-ai/claude-code": "2.1.347",
         "@biomejs/biome": "2.6.11",
         "@earendil-works/pi-coding-agent": "1.10.0",
         "@opencode/client": "2.5.1",
@@ -94,7 +94,7 @@
     },
     "plugins/beads": {
       "name": "beads",
-      "version": "2.9.0",
+      "version": "2.10.1",
     },
     "plugins/build": {
       "name": "build",
@@ -126,7 +126,7 @@
     },
     "plugins/delivery": {
       "name": "delivery",
-      "version": "1.4.5",
+      "version": "1.5.0",
     },
     "plugins/dep-update": {
       "name": "dep-update",
@@ -134,7 +134,7 @@
     },
     "plugins/design": {
       "name": "design",
-      "version": "0.18.2",
+      "version": "0.19.0",
     },
     "plugins/docs": {
       "name": "docs",
@@ -230,7 +230,7 @@
     },
     "plugins/speckit-beads": {
       "name": "speckit-beads",
-      "version": "3.4.1",
+      "version": "3.5.0",
     },
     "plugins/statusline": {
       "name": "statusline",
@@ -246,7 +246,7 @@
     },
     "plugins/trunk-dev": {
       "name": "trunk-dev",
-      "version": "2.1.5",
+      "version": "2.2.0",
     },
     "plugins/whats-new": {
       "name": "whats-new",
@@ -273,23 +273,23 @@
 
     "@anolilab/multi-semantic-release": ["@anolilab/multi-semantic-release@4.6.4", "", { "dependencies": { "@semrel-extra/topo": "^1.14.1", "@visulima/fs": "^7.0.0", "@visulima/path": "^3.1.0", "cosmiconfig": "10.0.1", "debug": "^4.4.3", "detect-indent": "^7.0.2", "execa": "^10.2.1", "git-log-parser": "^1.2.1", "lodash-es": "4.18.1", "resolve-from": "^5.0.0", "semver": "7.8.5", "signale": "^1.4.0", "stream-buffers": "^3.0.3", "yaml": "2.9.1", "yargs": "18.2.0" }, "peerDependencies": { "semantic-release": ">=24.2.9" }, "os": [ "linux", "win32", "darwin", ], "bin": { "multi-semantic-release": "./dist/bin/cli.js" } }, "sha512-har5PnEE9XvcLogMZor0zuHPZFjYwVB1x5jQZ0PaF2TzQXronLB6rfvM9ijAQi/Lg2fwP6mKvMFDe/3dWW4Psg=="],
 
-    "@anthropic-ai/claude-code": ["@anthropic-ai/claude-code@2.1.346", "", { "optionalDependencies": { "@anthropic-ai/claude-code-darwin-arm64": "2.1.346", "@anthropic-ai/claude-code-darwin-x64": "2.1.346", "@anthropic-ai/claude-code-linux-arm64": "2.1.346", "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.346", "@anthropic-ai/claude-code-linux-x64": "2.1.346", "@anthropic-ai/claude-code-linux-x64-musl": "2.1.346", "@anthropic-ai/claude-code-win32-arm64": "2.1.346", "@anthropic-ai/claude-code-win32-x64": "2.1.346" }, "hasInstallScript": true, "bin": { "claude": "bin/claude.exe" } }, "sha512-V43QT4ASZlnSE5Jo0gUkg/JDWcjUS2OhQNuNp5d2ULYUj+NuvWg5LRCc4jizUSTnt63Pci6E+4aZOMDSX5whVA=="],
+    "@anthropic-ai/claude-code": ["@anthropic-ai/claude-code@2.1.347", "", { "optionalDependencies": { "@anthropic-ai/claude-code-darwin-arm64": "2.1.347", "@anthropic-ai/claude-code-darwin-x64": "2.1.347", "@anthropic-ai/claude-code-linux-arm64": "2.1.347", "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.347", "@anthropic-ai/claude-code-linux-x64": "2.1.347", "@anthropic-ai/claude-code-linux-x64-musl": "2.1.347", "@anthropic-ai/claude-code-win32-arm64": "2.1.347", "@anthropic-ai/claude-code-win32-x64": "2.1.347" }, "hasInstallScript": true, "bin": { "claude": "bin/claude.exe" } }, "sha512-+0F1CvWmu5Rdo3tQdp7VdIOksVmgmFeUYgQwncRtxwmFfJ6ZzNaajEw738TXZyKoLzC8BimuZYYqN7JGIpyOGw=="],
 
-    "@anthropic-ai/claude-code-darwin-arm64": ["@anthropic-ai/claude-code-darwin-arm64@2.1.346", "", { "os": "darwin", "cpu": "arm64" }, "sha512-y5SNU2NyjJZ3Qsmy9wlaxRe2QC0j1EsEM9KZnzMeCSehVSzCDb0tP1c9LOW1gJ1hhkzPDnnTQWSAXkq10ut/pg=="],
+    "@anthropic-ai/claude-code-darwin-arm64": ["@anthropic-ai/claude-code-darwin-arm64@2.1.347", "", { "os": "darwin", "cpu": "arm64" }, "sha512-32whkcx3Zi5qJvZfdx3HneraI36Ch3ET7YgpXIAHRYHkhSIAbWfZ2YANTw7zAOFiNcAfD6eMORQHuZy0DfJMAQ=="],
 
-    "@anthropic-ai/claude-code-darwin-x64": ["@anthropic-ai/claude-code-darwin-x64@2.1.346", "", { "os": "darwin", "cpu": "x64" }, "sha512-84VyzRXCuqWOJc4DLc6m9fD8XTWx4jtY0YHA+3ni/fXqLg0KwNB4FtSWTtG2v8wCK3Yx5WoUnSyqawaQyAgY9g=="],
+    "@anthropic-ai/claude-code-darwin-x64": ["@anthropic-ai/claude-code-darwin-x64@2.1.347", "", { "os": "darwin", "cpu": "x64" }, "sha512-/DnqETn7XRank98J6cdBhJxbkkioY0FLhwmqTMJNN0eRw8N8j9qBLzbtIvV9ePqRgbkKXsP6T0JetosC3xD3sA=="],
 
-    "@anthropic-ai/claude-code-linux-arm64": ["@anthropic-ai/claude-code-linux-arm64@2.1.346", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-iQs5/P0ZcPgI3pkT8wN3m1eQFGrIO9YotOAGJic7Zsx5YNJzMxi2oBroNsj1SJgcY7f2nyQeDj5T/qaYw+lYcA=="],
+    "@anthropic-ai/claude-code-linux-arm64": ["@anthropic-ai/claude-code-linux-arm64@2.1.347", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-w43y3GcHNgd0OBGfg5jZHyIqlvEqriCvQ7ky4wiI7H6NAra3kyedCJiqA2iHD5h4NSkMhxoqkFnuzlOZbzglOw=="],
 
-    "@anthropic-ai/claude-code-linux-arm64-musl": ["@anthropic-ai/claude-code-linux-arm64-musl@2.1.346", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-VpilL1Xw31Qhr4LjbvZHbF9dEPTnD2wiLN6QgKhH8F+dnMYefv3kJ6Lhh896kdm9d6YdMCGDIieWollh63y6JA=="],
+    "@anthropic-ai/claude-code-linux-arm64-musl": ["@anthropic-ai/claude-code-linux-arm64-musl@2.1.347", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-LfbXwa2p8juMTVc0BdM+RdoStZmWD3b0UdJQR3wPYqCRS/j8WTdQcxNvsAR44Hi01s8C54sOef9Xir9D4RJ1Fg=="],
 
-    "@anthropic-ai/claude-code-linux-x64": ["@anthropic-ai/claude-code-linux-x64@2.1.346", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-Q6rFxBhRL4snF1iEsAVkDXGYQbSEDjgkbDmmtCBhFHYt1N3v0k7AB0R6MZFbqkUBvRclX5RD9lDNfYMqrPrM8w=="],
+    "@anthropic-ai/claude-code-linux-x64": ["@anthropic-ai/claude-code-linux-x64@2.1.347", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-13ZShVMwoWtibYvT+gl3wEDTiwkFo1sVYtXRWNKirgxkgtxa298K0ycR2L200qy3SGQpaYur4+D7V2FqAKfmSQ=="],
 
-    "@anthropic-ai/claude-code-linux-x64-musl": ["@anthropic-ai/claude-code-linux-x64-musl@2.1.346", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-MifTTcPNn1HhQCB/syJtJzXbHc9fgZi8wuFSjMHTe/SSHynT7BhYCJ1O2kmku8bAqSUbWQAmb1h+TkDgps4Gkw=="],
+    "@anthropic-ai/claude-code-linux-x64-musl": ["@anthropic-ai/claude-code-linux-x64-musl@2.1.347", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-SmZoPcTa+Q7ZKeFSWK2+xoTjZz2qJuCY6MqdQNeJJ+oM9Pnsl5rGBeb7bXFiEWc2A9eGeYZv0fqtBkafyd9G1Q=="],
 
-    "@anthropic-ai/claude-code-win32-arm64": ["@anthropic-ai/claude-code-win32-arm64@2.1.346", "", { "os": "win32", "cpu": "arm64" }, "sha512-4apOcE688BBSRJ1TmrOqYVQ71Rgye7t6Adbd3jy7N9wpxvdDrgMZKkg6sSV5brUMt1foRii3ungLjjyRrgJ7ww=="],
+    "@anthropic-ai/claude-code-win32-arm64": ["@anthropic-ai/claude-code-win32-arm64@2.1.347", "", { "os": "win32", "cpu": "arm64" }, "sha512-kAnwkPcG/ha83yeSJvliMUknQhovzeh08TNTf9bpTsO99Y1J65E3MrALLb03rrMfTv9bZyx1aQztSkh35zKBtg=="],
 
-    "@anthropic-ai/claude-code-win32-x64": ["@anthropic-ai/claude-code-win32-x64@2.1.346", "", { "os": "win32", "cpu": "x64" }, "sha512-lsfQLcDdCNeVx1go8Xz7u8ubi+d99wdUvFEKoj2DIY2AspCXSvQe4T1TR1wp1mhw3Fg2VJ7sbGpCPuN0+WmQVQ=="],
+    "@anthropic-ai/claude-code-win32-x64": ["@anthropic-ai/claude-code-win32-x64@2.1.347", "", { "os": "win32", "cpu": "x64" }, "sha512-vzXroKHb0puGbXM+di816WKxdRh307fgvvjmxJKVCR31XqQkgHBW4wSZHAdmRS7nMta+VpZT68+aNmbwk72a8g=="],
 
     "@anthropic-ai/sdk": ["@anthropic-ai/sdk@0.129.0", "", { "dependencies": { "json-schema-to-ts": "^3.1.1", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-MH7LB20kNpGLUpPTe2OG5XvL/KhX8HUO9XyBaFjgFk6TLS4Xjt0VPIuMKywe7POKKPslX+QxSlVok9e+8kG5Nw=="],
 
