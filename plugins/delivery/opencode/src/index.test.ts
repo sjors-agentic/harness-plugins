@@ -343,7 +343,7 @@ describe("agents", () => {
   test("an explicit models option still applies with model-roles installed", async () => {
     const fake = withHost(
       createFakeContext({ options: { models: { implementer: "amazon-bedrock/global.anthropic.claude-sonnet-5-5" } } }),
-      [{ source: { type: "package", target: "github:srobroek/opencode-plugins#main::path:plugins/model-roles" } }],
+      [{ source: { type: "package", target: "github:sjors-agentic/opencode-plugins#main::path:plugins/model-roles" } }],
     )
     await plugin.setup(fake.context)
     expect(fake.agents.get("implementer")?.model).toEqual({
@@ -361,7 +361,7 @@ describe("agents", () => {
   })
 
   test("the researcher fallback is skipped when the researcher plugin is listed or the agent exists", async () => {
-    const listed = withHost(createFakeContext(), [{ source: { target: "github:srobroek/opencode-plugins#main::path:plugins/agent-researcher" } }])
+    const listed = withHost(createFakeContext(), [{ source: { target: "github:sjors-agentic/opencode-plugins#main::path:plugins/agent-researcher" } }])
     await plugin.setup(listed.context)
     expect(listed.agents.has("researcher")).toBe(false)
     expect(listed.agents.has("implementer")).toBe(true)

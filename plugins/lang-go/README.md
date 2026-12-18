@@ -17,7 +17,7 @@ pi install npm:@srobroek/pi-lang-go
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/lang-go/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/lang-go/opencode'
 ```
 
 Claude Code install the same skills from this repository's marketplace:

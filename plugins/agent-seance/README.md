@@ -41,7 +41,7 @@ serves rather than the package name.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-seance/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-seance/opencode'
 ```
 
 The tool is OpenCode-only and the plugin ships no skills, so it is not in the Claude

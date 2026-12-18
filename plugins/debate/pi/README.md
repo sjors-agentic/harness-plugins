@@ -20,19 +20,19 @@ numbered markdown round in chat when no question tool is available.
 TUI panel. Install it beside this plugin to get the panel:
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/parley/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/parley/opencode'
 ```
 
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/debate/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/debate/opencode'
 ```
 
 Claude Code installs the same skills from this repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install debate@harness-plugins
 ```
 

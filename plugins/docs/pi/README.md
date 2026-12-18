@@ -25,7 +25,7 @@ request.
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/docs/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/docs/opencode",
     "options": {
       "mcp": "auto",                                    // "auto" (default) or "always" add the servers; "off" adds none
       "mcpServers": { "openaiDeveloperDocs": true }     // turn single servers on or off by name
@@ -46,7 +46,7 @@ to `false` in `mcpServers`.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/docs/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/docs/opencode'
 ```
 
 Install the pi package from npm:

@@ -38,13 +38,13 @@ pi install npm:@srobroek/pi-agent-mechanic
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-mechanic/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-mechanic/opencode'
 ```
 
 OMP installs the same agent from this repository's marketplace:
 
 ```sh
-omp plugin marketplace add srobroek/harness-plugins
+omp plugin marketplace add sjors-agentic/harness-plugins
 omp plugin install agent-mechanic@harness-plugins
 ```
 

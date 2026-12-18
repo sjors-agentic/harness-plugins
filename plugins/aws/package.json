@@ -19,7 +19,7 @@
       "index": "index"
     },
     "claude": {
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/aws"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/aws"
     }
   }
 }

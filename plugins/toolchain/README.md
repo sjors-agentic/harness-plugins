@@ -68,13 +68,13 @@ pi install npm:@srobroek/pi-toolchain
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/toolchain/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/toolchain/opencode'
 ```
 
 Claude Code install the same skills from this repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install toolchain@harness-plugins
 
 ```

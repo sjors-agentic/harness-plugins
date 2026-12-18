@@ -18,7 +18,7 @@
       "index": "index"
     },
     "claude": {
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/lang-typescript"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/lang-typescript"
     }
   }
 }

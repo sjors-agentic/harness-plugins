@@ -6,7 +6,7 @@ Runs opted-in subagents in their own git worktree, then merges their branch back
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/subagent-worktree/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/subagent-worktree/opencode'
 ```
 
 Needs `git` 2.45 or newer. Merging needs `wt` on `PATH`. Worktrees come from OpenCode's active worktree strategy:

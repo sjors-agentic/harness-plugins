@@ -18,7 +18,7 @@ pi install npm:@srobroek/pi-trunk-dev-policy
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/trunk-dev/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/trunk-dev/opencode'
 ```
 
 Needs `git`. The flag-cleanup bead also needs `gh` or `glab`, `bd`, `bun`, and the

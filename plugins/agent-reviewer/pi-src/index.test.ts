@@ -48,8 +48,8 @@ describe("pr-reviewer pi gate on the real file system", () => {
 
 describe("pr-reviewer pi gate", () => {
   test("allows exactly the two gh reads the prompt names", () => {
-    expect(bash("gh pr view 183 --repo srobroek/harness-plugins --json title,body,files,headRefOid")).toBeUndefined()
-    expect(bash("gh pr diff 183 --repo srobroek/harness-plugins")).toBeUndefined()
+    expect(bash("gh pr view 183 --repo sjors-agentic/harness-plugins --json title,body,files,headRefOid")).toBeUndefined()
+    expect(bash("gh pr diff 183 --repo sjors-agentic/harness-plugins")).toBeUndefined()
     expect(bash("  gh pr diff 7 --repo o/r.js  ")).toBeUndefined()
   })
 

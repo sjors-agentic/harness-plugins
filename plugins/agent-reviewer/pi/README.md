@@ -130,14 +130,14 @@ pi install npm:@srobroek/pi-agent-reviewer
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-reviewer/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-reviewer/opencode'
 ```
 
 Claude Code install the `review-security` skill, not the agents, from this
 repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install agent-reviewer@harness-plugins
 
 ```

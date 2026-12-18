@@ -71,7 +71,7 @@ pi install npm:@srobroek/pi-architecture
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/architecture/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/architecture/opencode'
 ```
 OMP installs the agent and skills from the generated OMP directory:
 
@@ -87,7 +87,7 @@ Claude Code installs the skills and the agent from this repository's marketplace
 the agent gets the matching Claude Code tools, with Edit and Write. It has no Bash.
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install architecture@harness-plugins
 
 ```

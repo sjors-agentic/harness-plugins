@@ -12,7 +12,7 @@ this table. Scripts named in a reference sit in this skill's directory.
 | Situation | Read |
 | --- | --- |
 | A repo without `.beads/`, ledger clones, git/Dolt remotes, or `no beads database found` | [references/setup.md](references/setup.md) |
-| `BEADS_DIR` or a ledger outside the checkout ([Project ledger store](https://github.com/srobroek/harness-plugins/blob/main/plugins/beads/README.md#project-ledger-store)) | [references/setup.md](references/setup.md) |
+| `BEADS_DIR` or a ledger outside the checkout ([Project ledger store](https://github.com/sjors-agentic/harness-plugins/blob/main/plugins/beads/README.md#project-ledger-store)) | [references/setup.md](references/setup.md) |
 | Starting ledger work, or asked for a beads preflight (read-only readiness checks) | [references/preflight.md](references/preflight.md) |
 | Creating, planning or bulk-editing beads: acceptance, metadata, routing, deps | [references/ledger.md](references/ledger.md) |
 | A task that depends on another workstream's unfinished work: contracts, stubs, swap beads, soft blocks | [references/ledger.md](references/ledger.md) |

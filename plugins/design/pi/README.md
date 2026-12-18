@@ -149,7 +149,7 @@ To prompt before every run, set the plugin option `confirmScan` to `true` (defau
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/design/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/design/opencode",
     "options": { "confirmScan": true }
   }]
 }
@@ -218,7 +218,7 @@ independently controlled by `mcpServers`; opt in by name:
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/design/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/design/opencode",
     "options": {
       "mcp": "auto",                           // "auto" (default), "always", or "off" for all plugin servers
       "mcpServers": { "accessibility-scanner": true, "wire-dsl": true, "storybook": true }
@@ -463,14 +463,14 @@ routes to are installed from their authors, never bundled; see
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/design/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/design/opencode'
 ```
 
 Claude Code install the skills and MCP servers, not the agents, from this
 repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install design@harness-plugins
 
 ```

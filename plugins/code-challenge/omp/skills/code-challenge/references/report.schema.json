@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/srobroek/harness-plugins/plugins/code-challenge/report.schema.json",
+  "$id": "https://github.com/sjors-agentic/harness-plugins/plugins/code-challenge/report.schema.json",
   "title": "code-challenge report",
   "description": "report.json written by the DELIVER phase.",
   "type": "object",

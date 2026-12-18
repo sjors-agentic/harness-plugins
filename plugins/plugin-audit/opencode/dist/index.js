@@ -281,7 +281,7 @@ function isFile(path) {
 }
 
 // lib/src/dep-bump.ts
-var USER_AGENT = "opencode-dep-update (+https://github.com/srobroek/opencode-plugins)";
+var USER_AGENT = "opencode-dep-update (+https://github.com/sjors-agentic/opencode-plugins)";
 var FETCH_TIMEOUT_MS = 1e4;
 class ScanDeadlineError extends Error {
   constructor() {

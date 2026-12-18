@@ -26,7 +26,7 @@ Pi loads the extension from `pi/extensions/find-tools.js`. For foreground pi-sub
 The OpenCode plugin is available separately:
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/find-tools/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/find-tools/opencode'
 ```
 
 Install the OMP plugin from this repository's OMP marketplace:
@@ -97,7 +97,7 @@ it leaves a configured `deny` alone. It is a prompt, not a sandbox.
 {
   "plugins": [
     {
-      "package": "github:srobroek/harness-plugins::path:plugins/find-tools/opencode",
+      "package": "github:sjors-agentic/harness-plugins::path:plugins/find-tools/opencode",
       "options": {
         "guardInstalls": true,
         "skillCatalogs": ["https://example.com/.well-known/skills/"]

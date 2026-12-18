@@ -413,7 +413,7 @@ class ReviewPassFourTests(unittest.TestCase):
 
     def test_no_epic_output_keeps_the_repo_line(self) -> None:
         error = ov.NoCurrentEpic("No current epic.", [])
-        self.assertEqual(ov.render_no_epic(error, "srobroek/harness-plugins").splitlines()[1], "srobroek/harness-plugins")
+        self.assertEqual(ov.render_no_epic(error, "sjors-agentic/harness-plugins").splitlines()[1], "sjors-agentic/harness-plugins")
 
     def test_closed_features_in_a_big_scope_are_done_not_not_started(self) -> None:
         rows = fixture()
@@ -520,7 +520,7 @@ class GitTests(unittest.TestCase):
         self.assertIsNone(ov.branch_bead(None))
 
     def test_repo_name(self) -> None:
-        self.assertEqual(ov.repo_name("https://github.com/srobroek/harness-plugins.git", "/x/wt"), "harness-plugins")
+        self.assertEqual(ov.repo_name("https://github.com/sjors-agentic/harness-plugins.git", "/x/wt"), "harness-plugins")
         self.assertEqual(ov.repo_name("git@host:group/proj.git", "/x"), "proj")
         self.assertEqual(ov.repo_name("", "/x/wt"), "wt")
 

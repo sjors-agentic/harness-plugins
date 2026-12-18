@@ -100,7 +100,7 @@ export type Harness = "claude" | "opencode" | "omp" | "pi"
 export type ScanParams = { query: string; sources?: string[] }
 
 export const SOURCE_TIMEOUT_MS = 10_000
-export const REPOSITORY = "srobroek/harness-plugins"
+export const REPOSITORY = "sjors-agentic/harness-plugins"
 export const REPO_SPEC = `github:${REPOSITORY}::path:plugins`
 const INVENTORY_URL = `https://raw.githubusercontent.com/${REPOSITORY}/main/inventory.json`
 /**

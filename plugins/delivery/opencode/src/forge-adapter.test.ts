@@ -173,17 +173,17 @@ describe("forgeEnvironment", () => {
 
 describe("detectForge", () => {
   test("https remotes", () => {
-    expect(detectForge("https://github.com/srobroek/omp-plugins.git", [])).toBe("github")
+    expect(detectForge("https://github.com/sjors-agentic/omp-plugins.git", [])).toBe("github")
     expect(detectForge("https://gitlab.com/group/project.git", [])).toBe("gitlab")
   })
 
   test("scp-like ssh remotes", () => {
-    expect(detectForge("git@github.com:srobroek/omp-plugins.git", [])).toBe("github")
+    expect(detectForge("git@github.com:sjors-agentic/omp-plugins.git", [])).toBe("github")
     expect(detectForge("git@gitlab.com:group/project.git", [])).toBe("gitlab")
   })
 
   test("ssh:// remotes, including an explicit port", () => {
-    expect(detectForge("ssh://git@github.com/srobroek/omp-plugins.git", [])).toBe("github")
+    expect(detectForge("ssh://git@github.com/sjors-agentic/omp-plugins.git", [])).toBe("github")
     expect(detectForge("ssh://git@gitlab.com:2222/group/project.git", [])).toBe("gitlab")
   })
 
@@ -306,7 +306,7 @@ describe("detectForge", () => {
   })
 
   test("a bare host with no scheme names no verified transport", () => {
-    expect(detectForge("github.com/srobroek/omp-plugins", [])).toBe("unknown")
+    expect(detectForge("github.com/sjors-agentic/omp-plugins", [])).toBe("unknown")
     expect(detectForge("gitlab.com/group/project", [])).toBe("unknown")
     expect(detectForge("github.com", [])).toBe("unknown")
     expect(detectForge("git@github.com", [])).toBe("unknown")
@@ -395,8 +395,8 @@ describe("REMOTE_NAME", () => {
 
 describe("repoPathFromRemote", () => {
   test("the owner and name come from the remote path in each spelling git accepts", () => {
-    expect(repoPathFromRemote("https://github.com/srobroek/omp-plugins.git")).toBe("srobroek/omp-plugins")
-    expect(repoPathFromRemote("git@github.com:srobroek/omp-plugins.git")).toBe("srobroek/omp-plugins")
+    expect(repoPathFromRemote("https://github.com/sjors-agentic/omp-plugins.git")).toBe("sjors-agentic/omp-plugins")
+    expect(repoPathFromRemote("git@github.com:sjors-agentic/omp-plugins.git")).toBe("sjors-agentic/omp-plugins")
     expect(repoPathFromRemote("ssh://git@gitlab.com/group/sub/project")).toBe("group/sub/project")
     expect(repoPathFromRemote("https://github.com/")).toBeNull()
     expect(repoPathFromRemote("")).toBeNull()
@@ -405,20 +405,20 @@ describe("repoPathFromRemote", () => {
 
 describe("redactRemote", () => {
   test("userinfo is dropped while the host, port and path that were classified survive", () => {
-    expect(redactRemote("https://test-user:ghp_secret@github.com:8443/srobroek/omp-plugins.git")).toBe(
-      "https://github.com:8443/srobroek/omp-plugins.git",
+    expect(redactRemote("https://test-user:ghp_secret@github.com:8443/sjors-agentic/omp-plugins.git")).toBe(
+      "https://github.com:8443/sjors-agentic/omp-plugins.git",
     )
-    expect(redactRemote("https://github.com/srobroek/omp-plugins.git")).toBe(
-      "https://github.com/srobroek/omp-plugins.git",
+    expect(redactRemote("https://github.com/sjors-agentic/omp-plugins.git")).toBe(
+      "https://github.com/sjors-agentic/omp-plugins.git",
     )
   })
 
   test("a query string and a fragment are dropped with the userinfo", () => {
-    expect(redactRemote("https://github.com/srobroek/omp-plugins.git?token=ghp_secret")).toBe(
-      "https://github.com/srobroek/omp-plugins.git",
+    expect(redactRemote("https://github.com/sjors-agentic/omp-plugins.git?token=ghp_secret")).toBe(
+      "https://github.com/sjors-agentic/omp-plugins.git",
     )
-    expect(redactRemote("https://github.com/srobroek/omp-plugins.git#ghp_secret")).toBe(
-      "https://github.com/srobroek/omp-plugins.git",
+    expect(redactRemote("https://github.com/sjors-agentic/omp-plugins.git#ghp_secret")).toBe(
+      "https://github.com/sjors-agentic/omp-plugins.git",
     )
     expect(redactRemote("ssh://git:ghp_secret@github.com/o/r.git?token=ghp_secret#ghp_secret")).toBe(
       "ssh://github.com/o/r.git",
@@ -446,8 +446,8 @@ describe("redactRemote", () => {
   })
 
   test("an scp-like remote keeps its host and path and loses its username", () => {
-    expect(redactRemote("git@github.com:srobroek/omp-plugins.git")).toBe("github.com:srobroek/omp-plugins.git")
-    expect(redactRemote("github.com:srobroek/omp-plugins.git")).toBe("github.com:srobroek/omp-plugins.git")
+    expect(redactRemote("git@github.com:sjors-agentic/omp-plugins.git")).toBe("github.com:sjors-agentic/omp-plugins.git")
+    expect(redactRemote("github.com:sjors-agentic/omp-plugins.git")).toBe("github.com:sjors-agentic/omp-plugins.git")
   })
 })
 
@@ -491,9 +491,9 @@ describe("singleRemoteRecord", () => {
 describe("autoDeleteSetting", () => {
   test("github reads delete_branch_on_merge with the documented argv", async () => {
     const { run, calls } = spy(completed(0, "true\n"))
-    expect(await autoDeleteSetting("github", "srobroek/omp-plugins", run)).toBe("on")
+    expect(await autoDeleteSetting("github", "sjors-agentic/omp-plugins", run)).toBe("on")
     expect(calls).toHaveLength(1)
-    expect(calls[0]?.argv).toEqual(["gh", "api", "repos/srobroek/omp-plugins", "--jq", ".delete_branch_on_merge"])
+    expect(calls[0]?.argv).toEqual(["gh", "api", "repos/sjors-agentic/omp-plugins", "--jq", ".delete_branch_on_merge"])
     expect(calls[0]?.timeoutMs).toBe(FORGE_TIMEOUT_MS)
   })
 
@@ -708,14 +708,14 @@ describe("autoDeleteSetting", () => {
 describe("enableAutoDelete", () => {
   test("github issues the documented PATCH argv with a typed field", async () => {
     const { run, calls } = spy(completed(0, "{}"))
-    expect(await enableAutoDelete("github", "srobroek/omp-plugins", run)).toEqual({ ok: true })
+    expect(await enableAutoDelete("github", "sjors-agentic/omp-plugins", run)).toEqual({ ok: true })
     expect(calls).toHaveLength(1)
     expect(calls[0]?.argv).toEqual([
       "gh",
       "api",
       "-X",
       "PATCH",
-      "repos/srobroek/omp-plugins",
+      "repos/sjors-agentic/omp-plugins",
       "-F",
       "delete_branch_on_merge=true",
     ])
@@ -1027,7 +1027,7 @@ describe("remoteBranchAbsent", () => {
    * because argv is readable by every user on the host through `ps`.
    */
   test("a verified forge URL is probed from a neutral directory with no global or system config", async () => {
-    const url = "https://github.com/srobroek/omp-plugins.git"
+    const url = "https://github.com/sjors-agentic/omp-plugins.git"
     const { run, calls } = spy(completed(2))
     expect(await remoteBranchAbsent(url, "feature", REPO_CWD, run)).toBe("absent")
     expect(calls).toHaveLength(1)
@@ -1057,8 +1057,8 @@ describe("remoteBranchAbsent", () => {
    */
   test("a credential-bearing URL appears in no argv element and in no returned value", async () => {
     for (const url of [
-      "https://test-user:ghp_secrettoken@github.com/srobroek/omp-plugins.git",
-      "https://github.com/srobroek/omp-plugins.git?token=ghp_secrettoken",
+      "https://test-user:ghp_secrettoken@github.com/sjors-agentic/omp-plugins.git",
+      "https://github.com/sjors-agentic/omp-plugins.git?token=ghp_secrettoken",
       "ssh://git:ghp_secrettoken@gitlab.com/group/project.git",
     ]) {
       const { run, calls } = spy(completed(2))

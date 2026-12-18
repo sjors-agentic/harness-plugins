@@ -42,7 +42,7 @@ pi install npm:@srobroek/pi-external-repo-worker
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/build/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/build/opencode'
 ```
 OMP installs the agent from the generated OMP directory:
 

@@ -47,7 +47,7 @@ shim next to `dist/` serves that.
 OpenCode installs a plugin straight from the `opencode/` subdirectory of its plugin:
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/<name>/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/<name>/opencode'
 ```
 
 Pin a tag (`#<tag>`) to stop automatic updates.
@@ -55,7 +55,7 @@ Pin a tag (`#<tag>`) to stop automatic updates.
 Claude Code installs from the marketplace `harness-plugins`:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install worktrunk@harness-plugins
 ```
 

@@ -20,6 +20,6 @@ Review the package source, then use Pi's project-scoped installer:
 pi install --local npm:@srobroek/<name>
 ```
 
-For a git source, use `pi install --local git:github.com/srobroek/harness-plugins#main` when that repository layout can be selected as a package; otherwise use the plugin's published npm package. Confirm with `pi list` and inspect `.pi/settings.json`. Pi loads project resources only after trust is granted.
+For a git source, use `pi install --local git:github.com/sjors-agentic/harness-plugins#main` when that repository layout can be selected as a package; otherwise use the plugin's published npm package. Confirm with `pi list` and inspect `.pi/settings.json`. Pi loads project resources only after trust is granted.
 
 Package updates run with `pi update --extensions`. Use `--local` when operating on project package configuration. Project trust and package code execution remain the user's decision.

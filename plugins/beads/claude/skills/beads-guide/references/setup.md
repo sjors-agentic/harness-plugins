@@ -5,7 +5,7 @@ Its remote owns `refs/dolt/data`, not the code remote. Then, in the code project
 `.opencode/opencode.json`, add:
 
 ```json
-{"plugins":[{"package":"github:srobroek/harness-plugins#main::path:plugins/beads/opencode","options":{"store":"/absolute/path/to/ledger/.beads"}}]}
+{"plugins":[{"package":"github:sjors-agentic/harness-plugins#main::path:plugins/beads/opencode","options":{"store":"/absolute/path/to/ledger/.beads"}}]}
 ```
 
 Match the inherited package target exactly. This entry REPLACES inherited options.
@@ -25,7 +25,7 @@ BEADS_DIR = "/absolute/path/to/ledger/.beads"
 
 Start the shared service from a clean environment (no `BEADS_DIR`, no `BD_ACTOR`).
 Run `mise exec -- bd where` from the code checkout and confirm the ledger path. See
-[Project ledger store](https://github.com/srobroek/harness-plugins/blob/main/plugins/beads/README.md#project-ledger-store) for path
+[Project ledger store](https://github.com/sjors-agentic/harness-plugins/blob/main/plugins/beads/README.md#project-ledger-store) for path
 validation and precedence.
 
 The plugin does not stop a `bd` write when the environment chose a ledger that belongs to
@@ -43,7 +43,7 @@ or run `bd` on its own.
 Install the plugin with these two commands:
 
 ```text
-/plugin marketplace add srobroek/harness-plugins
+/plugin marketplace add sjors-agentic/harness-plugins
 /plugin install beads@srobroek-opencode
 ```
 

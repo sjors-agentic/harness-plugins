@@ -30,7 +30,7 @@ them, and asks where those are silent. It also covers mise pinning, a `just chec
 verification checklist. `references/plugins.md` shows how to list every plugin in this
 repository (`find_tools_scan`, the GitHub API, the marketplace file) and add the relevant
 ones to the project. The secrets step loads the `project-secrets` skill, which ships in its own
-[project-secrets](https://github.com/srobroek/harness-plugins/tree/main/plugins/project-secrets)
+[project-secrets](https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/project-secrets)
 plugin. Install that plugin next to this one for the step to find it.
 
 ## `license-picker`
@@ -49,13 +49,13 @@ pi install npm:@srobroek/pi-project
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/project/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/project/opencode'
 ```
 
 Claude Code install the same skill from this repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install project@harness-plugins
 
 ```

@@ -11,7 +11,7 @@ means `delivery_cleanup` has not run yet (or `delivery_land` could not finish it
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/delivery/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/delivery/opencode'
 ```
 
 The implementer agents spawn `explore`, `operator` and `researcher`. Nested
@@ -709,7 +709,7 @@ This agent denies `execute`, so OpenCode lists its allowed MCP tools directly, e
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/delivery/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/delivery/opencode",
     "options": {
       "confirm": false,             // true: prompt for every land and cleanup (default false)
       "autoCleanup": true,          // delivery_land runs cleanup itself

@@ -14,7 +14,7 @@ pi install npm:@srobroek/pi-dep-update
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/dep-update/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/dep-update/opencode'
 ```
 
 ## Tools

@@ -48,7 +48,7 @@ twice. `security-auditor` carries only the review rules, so it gets the blocks. 
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/quality/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/quality/opencode",
     "options": { "standardsSubagents": ["general", "my-writer"] }
   }]
 }
@@ -142,14 +142,14 @@ pi install npm:@srobroek/pi-code-quality
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/quality/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/quality/opencode'
 ```
 
 Claude Code install the skills, not the agent, from this repository's
 marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install quality@harness-plugins
 
 ```

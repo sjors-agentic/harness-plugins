@@ -58,7 +58,7 @@ first marker to a new project.
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/aws/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/aws/opencode",
     "options": {
       "mcp": "always",                          // "auto" (default), "always", or "off" for no servers
       "mcpServers": { "aws-pricing": false }    // turn single servers off (or on) by name
@@ -100,14 +100,14 @@ pi install npm:@srobroek/pi-aws-guidance
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/aws/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/aws/opencode'
 ```
 
 Claude Code install the skill and both servers from this repository's
 marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install aws@harness-plugins
 
 ```

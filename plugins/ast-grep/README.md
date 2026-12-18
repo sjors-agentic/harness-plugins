@@ -33,11 +33,11 @@ The marketplace export ships the same skill.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/ast-grep/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/ast-grep/opencode'
 ```
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install ast-grep@harness-plugins
 
 ```

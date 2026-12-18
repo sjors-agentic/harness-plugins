@@ -14,7 +14,7 @@ pi install npm:@srobroek/pi-chezmoi-editor
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/chezmoi/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/chezmoi/opencode'
 ```
 
 Claude Code install the skill from this repository's marketplace:

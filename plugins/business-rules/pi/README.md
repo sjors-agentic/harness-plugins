@@ -14,7 +14,7 @@ pi install npm:@srobroek/pi-business-rules
 OpenCode:
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/business-rules/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/business-rules/opencode'
 ```
 
 Claude Code installs the same skills from this repository's marketplace:

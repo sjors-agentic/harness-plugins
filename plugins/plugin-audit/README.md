@@ -24,7 +24,7 @@ the flat layout, `src/`, `skills/` and `agents/` sit in the plugin directory.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/plugin-audit/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/plugin-audit/opencode'
 ```
 
 ## Tools
