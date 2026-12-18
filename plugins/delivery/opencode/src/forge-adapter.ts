@@ -1098,7 +1098,7 @@ export function githubFetchUrl(repo: string): string | null {
  * not one this module will put on a command line. It runs only through
  * {@link fetchGithubCommits}, which gives it a repository of its own.
  *
- * Why HTTPS and not the remote's own transport (srobroek/opencode-plugins#248): the
+ * Why HTTPS and not the remote's own transport (sjors-agentic/opencode-plugins#248): the
  * name-mode fetch pins `core.sshCommand=ssh` so checkout config never chooses an
  * executable, and a user whose SSH routing lives in `core.sshCommand` then gets plain ssh,
  * the wrong key, and a fetch that waits out its deadline. The local proofs (merge-tree,

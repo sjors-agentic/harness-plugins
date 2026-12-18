@@ -23,5 +23,5 @@ everything except the test helpers from `@srobroek/opencode-lib`.
 | `testing` | `createFakeContext()`, an in-memory plugin context for `bun:test`. |
 
 The shell modules and `dep-detect` are ported from
-[omp-plugins](https://github.com/srobroek/omp-plugins), with the Oh My Pi specific
+[omp-plugins](https://github.com/sjors-agentic/omp-plugins), with the Oh My Pi specific
 parts removed.

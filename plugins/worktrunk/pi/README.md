@@ -18,13 +18,13 @@ pi install npm:@srobroek/pi-worktrunk-merge-policy
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/worktrunk/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/worktrunk/opencode'
 ```
 
 Claude Code install the skills from this repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install worktrunk@harness-plugins
 
 ```

@@ -14,7 +14,7 @@ pi install npm:@srobroek/pi-parley-rounds
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/parley/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/parley/opencode'
 ```
 
 The package has a server entry (tools, RPC) and a TUI entry (`./tui`, the
@@ -30,7 +30,7 @@ Options:
 | `heartbeat_window_s` | `30` | How recently a TUI must have checked in to count as attached. |
 
 ```json
-{ "plugins": [{ "package": "github:srobroek/harness-plugins::path:plugins/parley/opencode", "options": { "fallback": "question" } }] }
+{ "plugins": [{ "package": "github:sjors-agentic/harness-plugins::path:plugins/parley/opencode", "options": { "fallback": "question" } }] }
 ```
 
 ## Tools

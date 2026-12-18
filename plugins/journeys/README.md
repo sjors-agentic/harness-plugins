@@ -13,7 +13,7 @@ pi install npm:@srobroek/pi-user-journeys
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/journeys/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/journeys/opencode'
 ```
 
 The plugin is also in this repository's Claude Code marketplaces

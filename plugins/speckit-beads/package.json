@@ -48,7 +48,7 @@
       "speckit-beads": "speckit-beads"
     },
     "claude": {
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/speckit-beads"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/speckit-beads"
     }
   }
 }

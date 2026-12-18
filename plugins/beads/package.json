@@ -31,7 +31,7 @@
       "bd-embedded-write-runner": "bd-embedded-write-runner"
     },
     "claude": {
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/beads"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/beads"
     }
   }
 }

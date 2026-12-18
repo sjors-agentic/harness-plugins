@@ -14,8 +14,8 @@
       "source": "./plugins/agent-reviewer/claude",
       "version": "0.22.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/agent-reviewer",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/agent-reviewer",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "architecture",
@@ -23,8 +23,8 @@
       "source": "./plugins/architecture/claude",
       "version": "0.16.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/architecture",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/architecture",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "ast-grep",
@@ -32,8 +32,8 @@
       "source": "./plugins/ast-grep/claude",
       "version": "1.4.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/ast-grep",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/ast-grep",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "authoring",
@@ -41,8 +41,8 @@
       "source": "./plugins/authoring/claude",
       "version": "1.0.4",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/authoring",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/authoring",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "aws",
@@ -50,8 +50,8 @@
       "source": "./plugins/aws/claude",
       "version": "0.12.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/aws",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/aws",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "beads",
@@ -59,8 +59,8 @@
       "source": "./plugins/beads/claude",
       "version": "2.10.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/beads",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/beads",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "business-rules",
@@ -68,8 +68,8 @@
       "source": "./plugins/business-rules/claude",
       "version": "1.2.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/business-rules",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/business-rules",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "chezmoi",
@@ -77,8 +77,8 @@
       "source": "./plugins/chezmoi/claude",
       "version": "1.0.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/chezmoi",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/chezmoi",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "debate",
@@ -86,8 +86,8 @@
       "source": "./plugins/debate/claude",
       "version": "1.4.1",
       "category": "productivity",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/debate",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/debate",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "design",
@@ -95,8 +95,8 @@
       "source": "./plugins/design/claude",
       "version": "0.19.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/design",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/design",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "eli5",
@@ -104,8 +104,8 @@
       "source": "./plugins/eli5/claude",
       "version": "0.10.0",
       "category": "productivity",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/eli5",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/eli5",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "journeys",
@@ -113,8 +113,8 @@
       "source": "./plugins/journeys/claude",
       "version": "0.8.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/journeys",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/journeys",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "lang-go",
@@ -122,8 +122,8 @@
       "source": "./plugins/lang-go/claude",
       "version": "0.14.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/lang-go",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/lang-go",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "lang-python",
@@ -131,8 +131,8 @@
       "source": "./plugins/lang-python/claude",
       "version": "0.14.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/lang-python",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/lang-python",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "lang-rust",
@@ -140,8 +140,8 @@
       "source": "./plugins/lang-rust/claude",
       "version": "0.14.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/lang-rust",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/lang-rust",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "lang-typescript",
@@ -149,8 +149,8 @@
       "source": "./plugins/lang-typescript/claude",
       "version": "0.15.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/lang-typescript",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/lang-typescript",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "project",
@@ -158,8 +158,8 @@
       "source": "./plugins/project/claude",
       "version": "2.5.2",
       "category": "productivity",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/project",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/project",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "project-secrets",
@@ -167,8 +167,8 @@
       "source": "./plugins/project-secrets/claude",
       "version": "1.3.0",
       "category": "productivity",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/project-secrets",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/project-secrets",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "quality",
@@ -176,8 +176,8 @@
       "source": "./plugins/quality/claude",
       "version": "0.25.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/quality",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/quality",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "repomix",
@@ -185,8 +185,8 @@
       "source": "./plugins/repomix/claude",
       "version": "0.8.2",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/repomix",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/repomix",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "speckit-beads",
@@ -194,8 +194,8 @@
       "source": "./plugins/speckit-beads/claude",
       "version": "3.5.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/speckit-beads",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/speckit-beads",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "toolchain",
@@ -203,8 +203,8 @@
       "source": "./plugins/toolchain/claude",
       "version": "0.15.1",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/toolchain",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/toolchain",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "trunk-dev",
@@ -212,8 +212,8 @@
       "source": "./plugins/trunk-dev/claude",
       "version": "2.2.0",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/trunk-dev",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/trunk-dev",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     },
     {
       "name": "worktrunk",
@@ -221,8 +221,8 @@
       "source": "./plugins/worktrunk/claude",
       "version": "1.0.6",
       "category": "development",
-      "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/worktrunk",
-      "repository": "https://github.com/srobroek/harness-plugins"
+      "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/worktrunk",
+      "repository": "https://github.com/sjors-agentic/harness-plugins"
     }
   ]
 }

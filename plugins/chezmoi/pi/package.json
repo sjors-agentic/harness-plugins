@@ -8,7 +8,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/srobroek/harness-plugins.git",
+    "url": "git+https://github.com/sjors-agentic/harness-plugins.git",
     "directory": "plugins/chezmoi/pi"
   },
   "files": [

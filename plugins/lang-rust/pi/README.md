@@ -24,7 +24,7 @@ pi install npm:@srobroek/pi-lang-rust
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/lang-rust/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/lang-rust/opencode'
 ```
 
 Claude Code install the same skills from this repository's marketplace:

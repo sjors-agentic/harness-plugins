@@ -122,7 +122,7 @@ pi install npm:@srobroek/pi-agent-coder
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-coder/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-coder/opencode'
 ```
 
 This plugin ships no skills, so it is not in the Claude Code marketplace.

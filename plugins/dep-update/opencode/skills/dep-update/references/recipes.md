@@ -21,7 +21,7 @@ Rust / crates.io (advisory only -- no apply): `max_stable_version` and
 `repository` live under `.crate` in
 
 ```sh
-curl -fsSL -A 'opencode-dep-update (+https://github.com/srobroek/opencode-plugins)' \
+curl -fsSL -A 'opencode-dep-update (+https://github.com/sjors-agentic/opencode-plugins)' \
   "https://crates.io/api/v1/crates/<name>"
 ```
 

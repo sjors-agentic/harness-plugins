@@ -767,7 +767,7 @@ var SOURCES = [
   "skills_cli"
 ];
 var SOURCE_TIMEOUT_MS = 1e4;
-var REPOSITORY = "srobroek/harness-plugins";
+var REPOSITORY = "sjors-agentic/harness-plugins";
 var REPO_SPEC = `github:${REPOSITORY}::path:plugins`;
 var INVENTORY_URL = `https://raw.githubusercontent.com/${REPOSITORY}/main/inventory.json`;
 var CATALOG_URLS = {

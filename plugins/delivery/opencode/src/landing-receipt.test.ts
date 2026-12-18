@@ -88,13 +88,13 @@ function landed(
     repo: {
       key: KEY,
       canonicalRoot: "/Users/example/personal/dev/omp-plugins",
-      remote: "git@github.com:srobroek/omp-plugins.git",
+      remote: "git@github.com:sjors-agentic/omp-plugins.git",
       forge: "github",
-      nameWithOwner: "srobroek/omp-plugins",
+      nameWithOwner: "sjors-agentic/omp-plugins",
     },
     pr: {
       number: over.pr ?? 7,
-      url: "https://github.com/srobroek/omp-plugins/pull/7",
+      url: "https://github.com/sjors-agentic/omp-plugins/pull/7",
       state: "MERGED",
       baseRefName: "omp/integration/omp-plugins-9ej3",
       headRefName: over.branch ?? "omp/agent/omp-plugins-9ej3.3",

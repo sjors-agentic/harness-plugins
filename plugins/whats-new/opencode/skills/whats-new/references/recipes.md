@@ -52,7 +52,7 @@ A descriptive `-A` user-agent is **required** by some registries (crates.io
 rejects requests without one).
 
 ```sh
-UA='opencode-whats-new (+https://github.com/srobroek/opencode-plugins)'
+UA='opencode-whats-new (+https://github.com/sjors-agentic/opencode-plugins)'
 
 # npm
 curl -fsSL -A "$UA" "https://registry.npmjs.org/<name>" \
@@ -250,7 +250,7 @@ feed/API or to web-fetch, don't try to scrape the empty shell.
 The "What's New" feed carries every service; filter by keyword in the title.
 
 ```sh
-UA='opencode-whats-new (+https://github.com/srobroek/opencode-plugins)'
+UA='opencode-whats-new (+https://github.com/sjors-agentic/opencode-plugins)'
 # All recent announcements (RSS). Filter to a service, e.g. Bedrock:
 curl -fsSL -A "$UA" "https://aws.amazon.com/about-aws/whats-new/recent/feed/" \
   | sed 's/></>\n</g' \

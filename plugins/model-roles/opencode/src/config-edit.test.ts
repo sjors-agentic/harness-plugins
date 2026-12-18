@@ -5,7 +5,7 @@ import path from "node:path"
 import { parse } from "jsonc-parser"
 import { BACKUP_SUFFIX, effectiveConfig, findPluginEntry, globalConfigDir, jsoncError, pickConfigFile, projectConfigPaths, readAgents, readTiers, setAgentTier, setTier, writeAgentTier, writeFileAtomic, writeTier } from "./config-edit.ts"
 
-const SPEC = "github:srobroek/opencode-plugins#main::path:plugins/model-roles"
+const SPEC = "github:sjors-agentic/opencode-plugins#main::path:plugins/model-roles"
 
 describe("globalConfigDir", () => {
   test("OPENCODE_CONFIG_DIR, then XDG_CONFIG_HOME, then ~/.config", () => {

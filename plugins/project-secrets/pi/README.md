@@ -34,12 +34,12 @@ Each task has its own reference in `references/`:
 
 `store.md` writes a value the agent generates, or one a command prints, through the
 `safety_secret_store` tool of the
-[secret-store](https://github.com/srobroek/harness-plugins/tree/main/plugins/secret-store) plugin,
+[secret-store](https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/secret-store) plugin,
 which supports 1Password items and fnox value stores. Without that plugin it gives shell steps
 instead. Those steps print no value into the transcript; never run `fnox get`, `fnox export`
 or `op read`.
 
-The [project](https://github.com/srobroek/harness-plugins/tree/main/plugins/project) plugin's
+The [project](https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/project) plugin's
 `project-scaffold` skill loads this skill for its secrets step.
 
 ## Install
@@ -50,13 +50,13 @@ pi install npm:@srobroek/pi-project-secrets
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/project-secrets/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/project-secrets/opencode'
 ```
 
 Claude Code installs the same skill from this repository's marketplace:
 
 ```sh
-claude plugin marketplace add srobroek/harness-plugins
+claude plugin marketplace add sjors-agentic/harness-plugins
 claude plugin install project-secrets@harness-plugins
 ```
 

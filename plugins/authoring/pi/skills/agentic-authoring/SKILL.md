@@ -34,7 +34,7 @@ Edit the source, never an installed or generated copy:
 
 - chezmoi owns machine-wide configuration: the global `AGENTS.md`, harness settings, MCP servers, and
   user skills, agents and extensions. Edit its source files with the `chezmoi-editor` skill when it is installed.
-- The `srobroek/harness-plugins` repository owns installable packages: skills, agents, formulas and
+- The `sjors-agentic/harness-plugins` repository owns installable packages: skills, agents, formulas and
   extension code. Its build writes every harness tree from the sources.
 - A project owns its own steering and configuration: `AGENTS.md`, `.pi/` and `.claude/`.
 

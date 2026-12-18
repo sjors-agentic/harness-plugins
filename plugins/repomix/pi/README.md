@@ -14,7 +14,7 @@ pi install npm:@srobroek/pi-repomix
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/repomix/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/repomix/opencode'
 ```
 
 Install repomix globally with the installer you prefer, for example `mise use -g
@@ -50,7 +50,7 @@ it, set the plugin option `confirmPack` to `true` (default `false`):
 ```jsonc
 {
   "plugins": [{
-    "package": "github:srobroek/harness-plugins::path:plugins/repomix/opencode",
+    "package": "github:sjors-agentic/harness-plugins::path:plugins/repomix/opencode",
     "options": { "confirmPack": true }
   }]
 }

@@ -17,7 +17,7 @@ pi install npm:@srobroek/pi-lang-python
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/lang-python/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/lang-python/opencode'
 ```
 
 Claude Code install the same skills from this repository's marketplace:

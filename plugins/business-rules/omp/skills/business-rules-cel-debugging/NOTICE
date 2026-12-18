@@ -9,7 +9,7 @@ The upstream source files carry "Copyright 2026 Google LLC". The upstream work i
 License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0. The upstream repository ships no NOTICE
 file. This adaptation is distributed under the same licence.
 
-Changes made in srobroek/harness-plugins, 2026-11:
+Changes made in sjors-agentic/harness-plugins, 2026-11:
 
 - Renamed the skill to business-rules-cel-debugging.
 - Pointed the "Locate Environment Configuration" step at the project's generated environment, descriptor set and

@@ -6,7 +6,7 @@
     "name": "Sjors Robroek",
     "url": "https://github.com/srobroek"
   },
-  "homepage": "https://github.com/srobroek/harness-plugins/tree/main/plugins/aws",
-  "repository": "https://github.com/srobroek/harness-plugins",
+  "homepage": "https://github.com/sjors-agentic/harness-plugins/tree/main/plugins/aws",
+  "repository": "https://github.com/sjors-agentic/harness-plugins",
   "license": "Apache-2.0"
 }

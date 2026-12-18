@@ -18,7 +18,7 @@ into one of those skill locations.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/claude-compat/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/claude-compat/opencode'
 ```
 
 ## Configure
@@ -40,7 +40,7 @@ removing the entry.
    ```jsonc
    {
      "plugins": [{
-       "package": "github:srobroek/harness-plugins::path:plugins/claude-compat/opencode",
+       "package": "github:sjors-agentic/harness-plugins::path:plugins/claude-compat/opencode",
         "options": {
           "enabled": true,
          "sources": [{ "path": "~/src/claude-plugins" }],

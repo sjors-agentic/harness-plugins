@@ -103,7 +103,7 @@ This is a stopgap for an upstream gap in restart recovery.
 ## Install
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-efficiency/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-efficiency/opencode'
 ```
 
 ## bash alias
@@ -229,7 +229,7 @@ the subagent in the worktree. No `shell` pattern is needed, and none should be w
 {
   "plugins": [
     {
-      "package": "github:srobroek/harness-plugins::path:plugins/agent-efficiency/opencode",
+      "package": "github:sjors-agentic/harness-plugins::path:plugins/agent-efficiency/opencode",
       "options": { "leanSubagents": ["explore", "pr-reviewer"], "leanDrop": ["instructions", "identity"] }
     }
   ]

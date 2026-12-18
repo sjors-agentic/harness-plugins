@@ -11,7 +11,7 @@ file. This adaptation is distributed under the same licence.
 
 references/test_cases_schema.json is copied unchanged from skills/cel-testing/references/ at that commit.
 
-Changes made to SKILL.md in srobroek/harness-plugins, 2026-11:
+Changes made to SKILL.md in sjors-agentic/harness-plugins, 2026-11:
 
 - Renamed the skill to business-rules-cel-testing, and said when to use the business-rules-testing skill instead.
 - Pointed every command at the project's generated environment and descriptor set (-env and -fds). The skill stops

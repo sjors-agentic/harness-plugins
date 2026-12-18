@@ -91,9 +91,9 @@ const TIP_OID = "2222222222222222222222222222222222222222"
 const PARENT_TREE = "3333333333333333333333333333333333333333"
 const LANDED_TREE = "4444444444444444444444444444444444444444"
 const BASE_BRANCH = "omp/integration/omp-plugins-9ej3"
-const REMOTE_URL = "https://github.com/srobroek/omp-plugins.git"
+const REMOTE_URL = "https://github.com/sjors-agentic/omp-plugins.git"
 /** What a GitHub landing fetches from: the repository's HTTPS URL, built from its owner/name. */
-const FETCH_URL = "https://github.com/srobroek/omp-plugins.git"
+const FETCH_URL = "https://github.com/sjors-agentic/omp-plugins.git"
 const BRANCH = "omp/agent/omp-plugins-9ej3.5"
 const NOW = 1_764_000_000_000
 const TITLE = "fix(delivery): land the reviewed head"
@@ -108,7 +108,7 @@ const githubPr = (overrides: Record<string, unknown> = {}): string =>
   JSON.stringify({
     id: "PR_node_470",
     number: 470,
-    url: "https://github.com/srobroek/omp-plugins/pull/470",
+    url: "https://github.com/sjors-agentic/omp-plugins/pull/470",
     title: TITLE,
     state: "OPEN",
     baseRefName: BASE_BRANCH,
@@ -123,7 +123,7 @@ const mergedGithubPr = (overrides: Record<string, unknown> = {}): string =>
   githubPr({ state: "MERGED", mergeCommit: { oid: MERGE_OID }, mergedAt: "2026-09-21T20:00:00Z", ...overrides })
 
 /** A GitHub GraphQL answer for one branch ref: present at `oid`, or an explicit null ref when `oid` is null. */
-const githubRef = (branch: string, oid: string | null, repo = "srobroek/omp-plugins"): string =>
+const githubRef = (branch: string, oid: string | null, repo = "sjors-agentic/omp-plugins"): string =>
   JSON.stringify({
     data: {
       repository: {
@@ -302,7 +302,7 @@ function runner(answers: Answers, canonical: string): { run: CliRunner; calls: C
     if (argv[1] === "api" && argv[2] === "graphql" && argv.some((part) => part.includes("mergeQueue(branch")))
       return (
         answers.mergeQueueProbe ??
-        completed(JSON.stringify({ data: { repository: { nameWithOwner: "srobroek/omp-plugins", mergeQueue: null } } }))
+        completed(JSON.stringify({ data: { repository: { nameWithOwner: "sjors-agentic/omp-plugins", mergeQueue: null } } }))
       )
     if (argv[1] === "api" && argv.some((part) => part.includes("/rules/branches/")))
       return answers.rules ?? completed("[]")
@@ -628,7 +628,7 @@ describe("delivery_land", () => {
     expect(receipt.schema).toBe(RECEIPT_SCHEMA)
     expect(receipt.pr).toEqual({
       number: 470,
-      url: "https://github.com/srobroek/omp-plugins/pull/470",
+      url: "https://github.com/sjors-agentic/omp-plugins/pull/470",
       state: "MERGED",
       baseRefName: "omp/integration/omp-plugins-9ej3",
       headRefName: BRANCH,
@@ -637,7 +637,7 @@ describe("delivery_land", () => {
       mergedAt: "2026-09-21T20:00:00Z",
     })
     expect(receipt.repo.forge).toBe("github")
-    expect(receipt.repo.nameWithOwner).toBe("srobroek/omp-plugins")
+    expect(receipt.repo.nameWithOwner).toBe("sjors-agentic/omp-plugins")
     expect(receipt.repo.remote).toBe("origin")
     expect(receipt.proof.evidence).toMatchObject({ remote: "origin", remoteUrl: REMOTE_URL })
     expect(receipt.proof.method).toBe("gh pr view")
@@ -1085,11 +1085,11 @@ describe("delivery_land", () => {
       "view",
       "470",
       "--repo",
-      "github.com/srobroek/omp-plugins",
+      "github.com/sjors-agentic/omp-plugins",
       "--json",
       "id,number,url,state,baseRefName,headRefName,headRefOid,mergeCommit,mergedAt,title",
     ].join(" ")
-    const merge = `gh pr merge 470 --squash --subject ${TITLE} --delete-branch --repo github.com/srobroek/omp-plugins --match-head-commit ${HEAD_OID}`
+    const merge = `gh pr merge 470 --squash --subject ${TITLE} --delete-branch --repo github.com/sjors-agentic/omp-plugins --match-head-commit ${HEAD_OID}`
     const cases: Array<[Answers, string]> = [
       [
         { prView: [completed("", 4, "  HTTP 401: Bad credentials \n")] },
@@ -1177,7 +1177,7 @@ describe("delivery_land", () => {
       "api",
       "-X",
       "PATCH",
-      "repos/srobroek/omp-plugins",
+      "repos/sjors-agentic/omp-plugins",
       "-F",
       "delete_branch_on_merge=true",
     ])
@@ -1314,7 +1314,7 @@ describe("delivery_land", () => {
       TITLE,
       "--delete-branch",
       "--repo",
-      "github.com/srobroek/omp-plugins",
+      "github.com/sjors-agentic/omp-plugins",
       "--match-head-commit",
       HEAD_OID,
     ])
@@ -1325,7 +1325,7 @@ describe("delivery_land", () => {
         "view",
         "470",
         "--repo",
-        "github.com/srobroek/omp-plugins",
+        "github.com/sjors-agentic/omp-plugins",
         "--json",
         "id,number,url,state,baseRefName,headRefName,headRefOid,mergeCommit,mergedAt,title",
       ],
@@ -1335,7 +1335,7 @@ describe("delivery_land", () => {
         "view",
         "470",
         "--repo",
-        "github.com/srobroek/omp-plugins",
+        "github.com/sjors-agentic/omp-plugins",
         "--json",
         "id,number,url,state,baseRefName,headRefName,headRefOid,mergeCommit,mergedAt,title",
       ],
@@ -1344,7 +1344,7 @@ describe("delivery_land", () => {
     // The receipt records the unqualified identity: the host belongs to the command
     // that was issued, not to the repository the landing is about.
     expect(outcome.receipt.proof.evidence).toMatchObject({
-      boundRepo: "srobroek/omp-plugins",
+      boundRepo: "sjors-agentic/omp-plugins",
       merge: { boundHead: HEAD_OID },
     })
   })
@@ -1366,19 +1366,19 @@ describe("delivery_land", () => {
       expect(call.env?.GH_REPO).toBeUndefined()
       expect(call.env?.GH_TOKEN).toBe("keep-gh")
       const repoIndex = call.argv.indexOf("--repo")
-      if (repoIndex >= 0) expect(call.argv[repoIndex + 1]).toBe("github.com/srobroek/omp-plugins")
+      if (repoIndex >= 0) expect(call.argv[repoIndex + 1]).toBe("github.com/sjors-agentic/omp-plugins")
     }
     // The settings reads address the repository in the request path, where the host
     // is the adapter's to add, so they carry the unqualified path. The GraphQL ref reads
     // name it as variables and pin the host with `--hostname`.
     for (const call of ghCalls.filter((call) => call.argv[1] === "api" && call.argv[2] !== "graphql")) {
-      expect(call.argv.some((part) => part.includes("repos/srobroek/omp-plugins"))).toBe(true)
+      expect(call.argv.some((part) => part.includes("repos/sjors-agentic/omp-plugins"))).toBe(true)
     }
     const graphql = ghCalls.filter((call) => call.argv[1] === "api" && call.argv[2] === "graphql")
     expect(graphql.length).toBeGreaterThan(0)
     for (const call of graphql) {
       expect(call.argv.slice(3, 5)).toEqual(["--hostname", "github.com"])
-      expect(call.argv).toEqual(expect.arrayContaining(["owner=srobroek", "name=omp-plugins"]))
+      expect(call.argv).toEqual(expect.arrayContaining(["owner=sjors-agentic", "name=omp-plugins"]))
     }
   })
 
@@ -1386,7 +1386,7 @@ describe("delivery_land", () => {
     const { canonical, receipts } = repository()
     const { run, calls } = runner(
       {
-        remoteUrl: "ssh://git@ssh.github.com:443/srobroek/omp-plugins.git",
+        remoteUrl: "ssh://git@ssh.github.com:443/sjors-agentic/omp-plugins.git",
         prView: [completed(githubPr()), completed(mergedGithubPr())],
       },
       canonical,
@@ -1398,7 +1398,7 @@ describe("delivery_land", () => {
 
     expect(outcome.ok).toBe(true)
     for (const call of calls.filter((call) => call.argv[0] === "gh" && call.argv.includes("--repo"))) {
-      expect(call.argv[call.argv.indexOf("--repo") + 1]).toBe("github.com/srobroek/omp-plugins")
+      expect(call.argv[call.argv.indexOf("--repo") + 1]).toBe("github.com/sjors-agentic/omp-plugins")
       expect(call.env?.GH_HOST).toBe("github.com")
     }
   })
@@ -1536,15 +1536,15 @@ describe("delivery_land", () => {
    */
   test("git remote get-url output that is not exactly one record merges nothing", async () => {
     for (const remoteUrl of [
-      "https://git\thub.com/srobroek/omp-plugins.git",
-      "https://github.com/srobroek/omp-plugins.git\n@evil.example/x",
-      "https://github.com/srobroek/omp-plugins.git\nhttps://evil.example/o/r.git",
-      " https://github.com/srobroek/omp-plugins.git",
-      "https://github.com/srobroek/omp-plugins.git ",
+      "https://git\thub.com/sjors-agentic/omp-plugins.git",
+      "https://github.com/sjors-agentic/omp-plugins.git\n@evil.example/x",
+      "https://github.com/sjors-agentic/omp-plugins.git\nhttps://evil.example/o/r.git",
+      " https://github.com/sjors-agentic/omp-plugins.git",
+      "https://github.com/sjors-agentic/omp-plugins.git ",
       "",
-      "https://test-user:ghp_secrettoken@git\thub.com/srobroek/omp-plugins.git",
-      "https://github.com/srobroek/omp-plugins.git?token=ghp_secrettoken\nhttps://evil.example/x",
-      " ssh://git:ghp_secrettoken@github.com/srobroek/omp-plugins.git",
+      "https://test-user:ghp_secrettoken@git\thub.com/sjors-agentic/omp-plugins.git",
+      "https://github.com/sjors-agentic/omp-plugins.git?token=ghp_secrettoken\nhttps://evil.example/x",
+      " ssh://git:ghp_secrettoken@github.com/sjors-agentic/omp-plugins.git",
     ]) {
       const { outcome, calls, files } = await land({ remoteUrl, prView: [completed(githubPr())] }, REVIEWED)
 
@@ -1596,7 +1596,7 @@ describe("delivery_land", () => {
     expect(outcome.ok).toBe(true)
     if (!outcome.ok) throw new Error(outcome.reason)
     expect(outcome.receipt.repo.canonicalRoot).toBe(realpathSync(canonical))
-    expect(outcome.receipt.repo.nameWithOwner).toBe("srobroek/omp-plugins")
+    expect(outcome.receipt.repo.nameWithOwner).toBe("sjors-agentic/omp-plugins")
     expect(outcome.receipt.branch.deletedRemote).toBe(true)
   })
 
@@ -1836,26 +1836,26 @@ describe("delivery_land", () => {
     expect(outcome.ok).toBe(false)
     if (outcome.ok) throw new Error("expected a refusal")
     expect(outcome.reason).toContain('"someone-else/fork"')
-    expect(outcome.reason).toContain('"srobroek/omp-plugins"')
+    expect(outcome.reason).toContain('"sjors-agentic/omp-plugins"')
     expect(calls.filter((call) => call.argv[0] === "gh")).toHaveLength(0)
   })
 
   test("a repo override that agrees with the remote is accepted", async () => {
-    const { outcome } = await land({ prView: [completed(mergedGithubPr())] }, { repo: "srobroek/omp-plugins" })
+    const { outcome } = await land({ prView: [completed(mergedGithubPr())] }, { repo: "sjors-agentic/omp-plugins" })
     expect(outcome.ok).toBe(true)
   })
 
   test("a credential in the remote URL is not copied into the receipt", async () => {
     const { outcome } = await land({
-      remoteUrl: "https://test-user:ghp_secrettoken@github.com/srobroek/omp-plugins.git",
+      remoteUrl: "https://test-user:ghp_secrettoken@github.com/sjors-agentic/omp-plugins.git",
       prView: [completed(mergedGithubPr())],
     })
 
     expect(outcome.ok).toBe(true)
     if (!outcome.ok) throw new Error(outcome.reason)
     expect(outcome.receipt.repo.remote).toBe("origin")
-    expect(outcome.receipt.proof.evidence).toMatchObject({ remoteUrl: "https://github.com/srobroek/omp-plugins.git" })
-    expect(outcome.receipt.repo.nameWithOwner).toBe("srobroek/omp-plugins")
+    expect(outcome.receipt.proof.evidence).toMatchObject({ remoteUrl: "https://github.com/sjors-agentic/omp-plugins.git" })
+    expect(outcome.receipt.repo.nameWithOwner).toBe("sjors-agentic/omp-plugins")
     expect(JSON.stringify(outcome.receipt)).not.toContain("ghp_secrettoken")
   })
 
@@ -1869,7 +1869,7 @@ describe("delivery_land", () => {
     expect(calls.find((call) => call.argv[1] === "remote")?.argv).toEqual(["git", "remote", "get-url", "upstream"])
     // On GitHub the absence is asked of the repository `upstream` names, through the API.
     const absence = calls.find((call) => call.argv.includes(`ref=refs/heads/${BRANCH}`))
-    expect(absence?.argv).toEqual(expect.arrayContaining(["owner=srobroek", "name=omp-plugins"]))
+    expect(absence?.argv).toEqual(expect.arrayContaining(["owner=sjors-agentic", "name=omp-plugins"]))
     expect(calls.filter((call) => call.argv.includes("origin"))).toEqual([])
   })
 
@@ -1921,11 +1921,11 @@ describe("delivery_land", () => {
       canonicalRoot: realpathSync(canonical),
       remote: "origin",
       forge: "github",
-      nameWithOwner: "srobroek/omp-plugins",
+      nameWithOwner: "sjors-agentic/omp-plugins",
     })
     expect(receipt.pr).toEqual({
       number: 470,
-      url: "https://github.com/srobroek/omp-plugins/pull/470",
+      url: "https://github.com/sjors-agentic/omp-plugins/pull/470",
       state: "MERGED",
       baseRefName: "omp/integration/omp-plugins-9ej3",
       headRefName: BRANCH,
@@ -2323,9 +2323,9 @@ describe("choosing the remote and worktree of a landing", () => {
       if (command === "remote get-url upstream") return `${REMOTE_URL}\n`
       return null
     }
-    const resolved = await resolveLandingTarget({ repo: "srobroek/omp-plugins" }, git, canonical, {}, [])
+    const resolved = await resolveLandingTarget({ repo: "sjors-agentic/omp-plugins" }, git, canonical, {}, [])
     if ("reason" in resolved) throw new Error(resolved.reason)
-    expect(resolved).toMatchObject({ remote: "upstream", nameWithOwner: "srobroek/omp-plugins" })
+    expect(resolved).toMatchObject({ remote: "upstream", nameWithOwner: "sjors-agentic/omp-plugins" })
   })
 
   test("an explicit remote is never replaced by a matching one", async () => {
@@ -2335,7 +2335,7 @@ describe("choosing the remote and worktree of a landing", () => {
       if (argv.join(" ") === "remote get-url origin") return "https://github.com/srobroek/slopvac.git\n"
       return null
     }
-    const resolved = await resolveLandingTarget({ repo: "srobroek/omp-plugins", remote: "origin" }, git, canonical, {}, [])
+    const resolved = await resolveLandingTarget({ repo: "sjors-agentic/omp-plugins", remote: "origin" }, git, canonical, {}, [])
     expect("reason" in resolved && resolved.reason).toContain("from remote origin")
   })
 
@@ -2619,7 +2619,7 @@ describe("landing target resolution", () => {
     const { git, cwd } = gitAnswering(REMOTE_URL)
     const resolved = await resolveLandingTarget({ repo: "someone/else" }, git, cwd, {}, [])
     expect("reason" in resolved && resolved.reason).toBe(
-      'repo: observed "someone/else", expected "srobroek/omp-plugins" from remote origin; the branch absence is verified against origin, so both must name one repository; to land a pull request of another repository, pass a worktree or repoPath of that repository, or run delivery_land from a session in it',
+      'repo: observed "someone/else", expected "sjors-agentic/omp-plugins" from remote origin; the branch absence is verified against origin, so both must name one repository; to land a pull request of another repository, pass a worktree or repoPath of that repository, or run delivery_land from a session in it',
     )
   })
 
@@ -2953,7 +2953,7 @@ describe("delivery_land brings the landed commits local before proving their sha
 })
 
 /**
- * srobroek/opencode-plugins#248: a checkout whose SSH routing lives in `core.sshCommand`
+ * sjors-agentic/opencode-plugins#248: a checkout whose SSH routing lives in `core.sshCommand`
  * (`ssh -F <user config>`). The tool pins `core.sshCommand=ssh` on every Git command that
  * contacts a remote, so checkout config never chooses an executable; plain ssh then offers
  * the wrong key and waits until the bounded timeout. Every landing on such a remote was
@@ -2964,7 +2964,7 @@ describe("delivery_land on a GitHub SSH remote that plain ssh cannot reach", () 
     const { canonical, receipts } = repository()
     const fixture = runner(
       {
-        remoteUrl: "git@github.com:srobroek/omp-plugins.git",
+        remoteUrl: "git@github.com:sjors-agentic/omp-plugins.git",
         prView: [completed(githubPr()), completed(mergedGithubPr())],
       },
       canonical,
@@ -3065,7 +3065,7 @@ describe("delivery_land approval and checks preconditions", () => {
       checks: { checks: 1, required: null },
     })
     const approvalRead = calls.find((call) => call.argv.includes("author,reviews,comments"))
-    expect(approvalRead?.argv).toContain("github.com/srobroek/omp-plugins")
+    expect(approvalRead?.argv).toContain("github.com/sjors-agentic/omp-plugins")
   })
 
   test("an approval for an older head refuses before the merge", async () => {
@@ -3104,8 +3104,8 @@ describe("delivery_land approval and checks preconditions", () => {
     expect(calls.some((call) => merged(call.argv))).toBe(false)
     const reads = calls.filter((call) => call.argv[1] === "api" && call.argv.some((part) => part.includes("/commits/")))
     expect(reads.map((call) => call.argv[2])).toEqual([
-      `repos/srobroek/omp-plugins/commits/${HEAD_OID}/check-runs`,
-      `repos/srobroek/omp-plugins/commits/${HEAD_OID}/status`,
+      `repos/sjors-agentic/omp-plugins/commits/${HEAD_OID}/check-runs`,
+      `repos/sjors-agentic/omp-plugins/commits/${HEAD_OID}/status`,
     ])
     expect(calls.some((call) => call.argv[1] === "pr" && call.argv[2] === "checks")).toBe(false)
   })
@@ -3142,7 +3142,7 @@ describe("delivery_land approval and checks preconditions", () => {
     expect(seen).toEqual([
       {
         host: "github.com",
-        resource: "srobroek/omp-plugins#470",
+        resource: "sjors-agentic/omp-plugins#470",
         forge: "github",
         head: HEAD_OID,
         merge: "squash",
@@ -3207,7 +3207,7 @@ describe("delivery_land through a GitHub merge queue", () => {
       JSON.stringify({
         data: {
           repository: {
-            nameWithOwner: overrides.repository ?? "srobroek/omp-plugins",
+            nameWithOwner: overrides.repository ?? "sjors-agentic/omp-plugins",
             pullRequest: {
               id: overrides.id ?? "PR_node_470",
               number: overrides.number ?? 470,
@@ -3280,7 +3280,7 @@ describe("delivery_land through a GitHub merge queue", () => {
         prView: [completed(githubPr())],
         rules: completed("", 1, "gh: Not Found (HTTP 404)"),
         mergeQueueProbe: completed(
-          JSON.stringify({ data: { repository: { nameWithOwner: "srobroek/omp-plugins", mergeQueue: { id: "MQ_1" } } } }),
+          JSON.stringify({ data: { repository: { nameWithOwner: "sjors-agentic/omp-plugins", mergeQueue: { id: "MQ_1" } } } }),
         ),
       },
       REVIEWED,
@@ -3294,7 +3294,7 @@ describe("delivery_land through a GitHub merge queue", () => {
       {
         prView: [completed(githubPr())],
         rules: completed("", 1, "gh: Not Found (HTTP 404)"),
-        mergeQueueProbe: completed(JSON.stringify({ data: { repository: { nameWithOwner: "srobroek/omp-plugins" } } })),
+        mergeQueueProbe: completed(JSON.stringify({ data: { repository: { nameWithOwner: "sjors-agentic/omp-plugins" } } })),
       },
       REVIEWED,
     )
@@ -3387,7 +3387,7 @@ describe("delivery_land through a GitHub merge queue", () => {
     expect(calls.some((call) => call.argv.includes("--auto"))).toBe(false)
     const compare = calls.find((call) => call.argv.some((part) => part.includes("/compare/")))
     expect(compare?.argv[2]).toBe(
-      `repos/srobroek/omp-plugins/compare/${MERGE_OID}...omp/integration/omp-plugins-9ej3?per_page=1`,
+      `repos/sjors-agentic/omp-plugins/compare/${MERGE_OID}...omp/integration/omp-plugins-9ej3?per_page=1`,
     )
     expect(slept).toEqual([5_000])
     expect(files()).toHaveLength(1)
@@ -3551,7 +3551,7 @@ describe("delivery_land through a GitHub merge queue", () => {
       ["rate-limited", completed("", 1, "gh: API rate limit exceeded (HTTP 403)")],
     ])("an unreadable base tip refuses (%s)", async (_case, baseRef) => {
       const { outcome } = await queuedSquash({ baseRef })
-      expect(reasonOf(outcome)).toContain(`gh api graphql (refs/heads/${BASE_BRANCH} of srobroek/omp-plugins)`)
+      expect(reasonOf(outcome)).toContain(`gh api graphql (refs/heads/${BASE_BRANCH} of sjors-agentic/omp-plugins)`)
     })
 
     test("a direct squash is held to the same content proof", async () => {
@@ -3829,7 +3829,7 @@ describe("delivery_land through a GitHub merge queue", () => {
       // GitHub has since removed that entry.
       const authorize = async (): Promise<void> => {
         writePending(shared, {
-          repository: "srobroek/omp-plugins",
+          repository: "sjors-agentic/omp-plugins",
           number: 470,
           head: HEAD_OID,
           method: "squash",
@@ -3989,10 +3989,10 @@ describe("delivery_land through a GitHub merge queue", () => {
     })
 
     test.each([
-      ["a truncated record", '{"schema":1,"repository":"srobroek/omp-plugins","num'],
+      ["a truncated record", '{"schema":1,"repository":"sjors-agentic/omp-plugins","num'],
       [
         "a record for another head",
-        JSON.stringify({ schema: 1, repository: "srobroek/omp-plugins", number: 470, head: BASE_OID, method: "squash" }),
+        JSON.stringify({ schema: 1, repository: "sjors-agentic/omp-plugins", number: 470, head: BASE_OID, method: "squash" }),
       ],
     ])("%s refuses instead of reading as never enqueued, and is left in place", async (_name, content) => {
       const shared = temporaryDirectory("delivery-land-pending-")
@@ -4153,7 +4153,7 @@ describe("delivery_land on a pull request of a repository other than the session
     headRef: completed(githubRef(BRANCH, null, "acme/widgets")),
   }
 
-  /** A session repository (srobroek/omp-plugins) and a distinct local clone of acme/widgets with an active ledger. */
+  /** A session repository (sjors-agentic/omp-plugins) and a distinct local clone of acme/widgets with an active ledger. */
   async function landForeign(
     params: (target: { canonical: string; worktree: string }) => Partial<LandParams>,
     answers: Answers = baseAnswers,

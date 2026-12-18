@@ -1,6 +1,6 @@
 <!-- OpenCode-only reference; the Pi variant is `plugins.pi.md`. -->
 
-The plugin sources and public catalog are in https://github.com/srobroek/harness-plugins.
+The plugin sources and public catalog are in https://github.com/sjors-agentic/harness-plugins.
 Pick per project; do not re-add what the host already has globally.
 
 ## 1. See what is installed
@@ -109,7 +109,7 @@ servers are added only when their marker check matches.
 From this repository, install a project plugin from its `opencode/` subdirectory, for example:
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins#main::path:plugins/beads/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins#main::path:plugins/beads/opencode'
 ```
 
 For GitLab, choose the equivalent repository source for the configured forge host. For GitHub,
@@ -120,8 +120,8 @@ add --help`: if it writes global configuration, add the package spec to the proj
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "github:srobroek/harness-plugins#main::path:plugins/beads/opencode",
-    "github:srobroek/harness-plugins#main::path:plugins/speckit-beads/opencode"
+    "github:sjors-agentic/harness-plugins#main::path:plugins/beads/opencode",
+    "github:sjors-agentic/harness-plugins#main::path:plugins/speckit-beads/opencode"
   ]
 }
 ```

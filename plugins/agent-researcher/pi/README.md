@@ -77,7 +77,7 @@ pi install npm:@srobroek/pi-agent-researcher
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/agent-researcher/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/agent-researcher/opencode'
 ```
 OMP installs the agent from the generated OMP directory:
 

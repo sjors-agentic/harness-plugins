@@ -27,7 +27,7 @@ Adapted from the omp-plugins find-tools adoption policy for OpenCode V2.
 | MCP server | `opencode mcp add <name> --url …` or `-- <command>` | the same with `--global` |
 | Skill | copy the skill directory to `.opencode/skills/<name>/`, or add a catalog URL to `skills` | `~/.config/opencode/skills/<name>/` |
 
-A plugin from this repository uses the spec `github:srobroek/harness-plugins::path:plugins/<name>`.
+A plugin from this repository uses the spec `github:sjors-agentic/harness-plugins::path:plugins/<name>`.
 
 A V1 plugin (`@opencode-ai/plugin`) does not run on OpenCode V2. Check the
 entry point imports `@opencode/plugin` before adopting a plugin.

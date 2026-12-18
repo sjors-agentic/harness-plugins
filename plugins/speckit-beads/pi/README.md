@@ -12,7 +12,7 @@ installs the formulas, and nothing switches that off.
 
 | Harness | Install |
 | --- | --- |
-| OpenCode | `opencode plugin add 'github:srobroek/harness-plugins::path:plugins/speckit-beads/opencode'` |
+| OpenCode | `opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/speckit-beads/opencode'` |
 | Claude Code | `speckit-beads@harness-plugins` from this repository's marketplace |
 | pi | `pi install npm:@srobroek/pi-speckit-beads` |
 

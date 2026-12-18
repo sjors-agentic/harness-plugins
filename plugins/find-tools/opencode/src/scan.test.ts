@@ -482,16 +482,16 @@ describe("catalog", () => {
   }
 
   test("selects each harness's installed marketplace URL", () => {
-    expect(catalogUrlFor("claude")).toBe("https://raw.githubusercontent.com/srobroek/harness-plugins/main/.claude-plugin/marketplace.json")
-    expect(catalogUrlFor("opencode")).toBe("https://raw.githubusercontent.com/srobroek/harness-plugins/main/inventory.json")
-    expect(catalogUrlFor("omp")).toBe("https://raw.githubusercontent.com/srobroek/harness-plugins/main/.omp-plugin/marketplace.json")
+    expect(catalogUrlFor("claude")).toBe("https://raw.githubusercontent.com/sjors-agentic/harness-plugins/main/.claude-plugin/marketplace.json")
+    expect(catalogUrlFor("opencode")).toBe("https://raw.githubusercontent.com/sjors-agentic/harness-plugins/main/inventory.json")
+    expect(catalogUrlFor("omp")).toBe("https://raw.githubusercontent.com/sjors-agentic/harness-plugins/main/.omp-plugin/marketplace.json")
     expect(catalogUrlFor("pi")).toBe(catalogUrlFor("opencode"))
     expect(CATALOG_URLS).toEqual({ claude: catalogUrlFor("claude"), opencode: catalogUrlFor("opencode"), omp: catalogUrlFor("omp"), pi: catalogUrlFor("pi") })
   })
 
   test("keeps install hints aligned with each host", () => {
     expect(catalogHits("catalog", true, { plugins: [{ name: "beads" }] }, [], "claude")?.[0]?.install).toBe("/plugin install beads@harness-plugins")
-    expect(catalogHits("catalog", true, { plugins: [{ name: "beads" }] }, [], "opencode")?.[0]?.install).toBe("opencode plugin add 'github:srobroek/harness-plugins::path:plugins/beads/opencode'")
+    expect(catalogHits("catalog", true, { plugins: [{ name: "beads" }] }, [], "opencode")?.[0]?.install).toBe("opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/beads/opencode'")
     expect(catalogHits("catalog", true, { plugins: [{ name: "beads" }] }, [], "omp")?.[0]?.install).toBe("omp plugin install --scope project beads@harness-plugins")
   })
 
@@ -519,7 +519,7 @@ describe("catalog", () => {
     )
     const hits = result(report, "catalog")?.hits ?? []
     expect(hits.map((h) => h.name)).toEqual(["worktrunk"])
-    expect(hits[0]?.install).toBe("opencode plugin add 'github:srobroek/harness-plugins::path:plugins/worktrunk/opencode'")
+    expect(hits[0]?.install).toBe("opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/worktrunk/opencode'")
   })
   test("loads the OMP marketplace when scanning on OMP", async () => {
     const requested: string[] = []

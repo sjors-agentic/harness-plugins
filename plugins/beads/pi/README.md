@@ -2,7 +2,7 @@
 
 [Beads](https://github.com/steveyegge/beads) (`bd`) issue tracking for OpenCode V2.
 Ported from the Oh My Pi `beads` plugin in
-[omp-plugins](https://github.com/srobroek/omp-plugins).
+[omp-plugins](https://github.com/sjors-agentic/omp-plugins).
 
 Requires `bd` 1.4.0 or later; the beads preflight (`bd-version-supported`) fails on an older
 client or a prerelease. Installing 1.4.0 over a store that an older `bd` created needs the
@@ -584,7 +584,7 @@ pi install npm:@srobroek/pi-beads-enforcer
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/beads/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/beads/opencode'
 ```
 
 ## Claude Code
@@ -593,7 +593,7 @@ The plugin is also in this repository's Claude Code marketplace. Install it with
 two commands:
 
 ```text
-/plugin marketplace add srobroek/harness-plugins
+/plugin marketplace add sjors-agentic/harness-plugins
 /plugin install beads@harness-plugins
 ```
 

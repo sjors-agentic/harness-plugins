@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/srobroek/harness-plugins/plugins/code-challenge/decisions.schema.json",
+  "$id": "https://github.com/sjors-agentic/harness-plugins/plugins/code-challenge/decisions.schema.json",
   "title": "code-challenge decision",
   "description": "One line of decisions.jsonl. Append-only; one object per line.",
   "type": "object",

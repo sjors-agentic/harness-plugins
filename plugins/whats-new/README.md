@@ -12,7 +12,7 @@ pi install npm:@srobroek/pi-whats-new
 ```
 
 ```sh
-opencode plugin add 'github:srobroek/harness-plugins::path:plugins/whats-new/opencode'
+opencode plugin add 'github:sjors-agentic/harness-plugins::path:plugins/whats-new/opencode'
 ```
 
 The plugin has OpenCode and pi extensions. It is not exported to Claude Code. The
