@@ -3,8 +3,8 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
-import { contextModeTools } from "../plugins/modes/pi-src/context-mode-tools.ts"
 import { isPiAgentFile } from "./agent-files.ts"
+import { contextModeTools } from "./context-mode-tools.ts"
 
 export type PiAgent = {
   plugin: string

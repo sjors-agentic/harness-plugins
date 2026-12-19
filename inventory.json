@@ -2122,9 +2122,7 @@
           "rules": [],
           "hooks": [],
           "tools": [],
-          "extensions": [
-            "modes"
-          ],
+          "extensions": [],
           "mcp": []
         },
         "pi": {
@@ -2138,9 +2136,7 @@
           "rules": [],
           "hooks": [],
           "tools": [],
-          "extensions": [
-            "modes"
-          ],
+          "extensions": [],
           "mcp": []
         }
       },
@@ -2164,7 +2160,7 @@
         },
         {
           "package": "context-mode",
-          "for": "the indexing and search tools of the mode agents; the guard refuses its code-running tools",
+          "for": "the indexing and search tools of the mode agents",
           "required": true
         }
       ]
