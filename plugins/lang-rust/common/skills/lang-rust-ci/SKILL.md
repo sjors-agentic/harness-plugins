@@ -27,7 +27,8 @@ This skill is what is specific to Rust.
   override it in CI. Measured: full debug info made test binaries about 450 MB each and
   one job wrote 64-80 GB of `target/debug`, enough for a few parallel jobs to fill a
   runner disk; line tables cut binaries 3-5x. `line-tables-only` needs Cargo 1.71 or
-  newer; for an older pinned Cargo, use `1` (limited debug info).
+  newer; on an older pinned Cargo, use `1` (limited debug info) wherever this bullet says
+  `line-tables-only`. The CI default of `0` works on any Cargo.
 - Use the toolchain declared by `rust-toolchain.toml` or the package `rust-version`; set
   `>=1.90` only when a dependency or project capability requires Rust 1.90. Set
   `linker = "rust-lld.exe"` for Windows in `.cargo/config.toml`.
