@@ -1,3 +1,9 @@
+## lang-rust [0.15.0](https://github.com/sjors-agentic/harness-plugins/compare/lang-rust--v0.14.0...lang-rust--v0.15.0) (2026-12-19)
+
+### Features
+
+* **lang-rust:** default dev and test builds to line-tables-only debug info ([257bb8c](https://github.com/sjors-agentic/harness-plugins/commit/257bb8cb7f222ef265a3982a9f06f1f4411c47c5))
+
 ## lang-rust [0.14.0](https://github.com/srobroek/harness-plugins/compare/lang-rust--v0.13.1...lang-rust--v0.14.0) (2026-12-10)
 
 ### Features
