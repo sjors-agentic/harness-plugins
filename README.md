@@ -1,7 +1,7 @@
 # harness-plugins
 
 Agent plugins for OpenCode and Claude Code. The repository is set up with
-[`@srobroek/harness-kit`](https://github.com/srobroek/harness-kit), which generates the
+[`@srobroek/harness-kit`](https://github.com/sjors-agentic/harness-kit), which generates the
 per-harness manifests, the Claude Code marketplace and the inventories from `plugins/<name>/`.
 
 | Field | Value |
@@ -151,7 +151,7 @@ strict YAML.
 - `.github/workflows/release.yml` calls the reusable `release.yml` (multi-semantic-release). It
   tags each plugin as `<name>--v<version>`.
 
-Both pin harness-kit at the version of the package in `package.json`: `srobroek/harness-kit/.github/workflows/check.yml@v1.12.0` and `srobroek/harness-kit/.github/workflows/release.yml@v1.12.0`.
+Both pin harness-kit at the version of the package in `package.json`: `sjors-agentic/harness-kit/.github/workflows/check.yml@v1.12.0` and `sjors-agentic/harness-kit/.github/workflows/release.yml@v1.12.0`.
 Renovate moves the package and the workflow tags in one pull request, using the preset in
 `renovate.json`. That pull request needs `just build` on its branch before it passes
 `harness-kit check`.
