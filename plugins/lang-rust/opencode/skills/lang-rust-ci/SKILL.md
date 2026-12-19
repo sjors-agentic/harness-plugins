@@ -16,14 +16,18 @@ This skill is what is specific to Rust.
 
 - Cache with `Swatinem/rust-cache@v2`: per-OS `shared-key`, `cache-on-failure`.
 - Set `CARGO_INCREMENTAL: 0`.
-- Build dev and test with `line-tables-only` debug info: the workspace `Cargo.toml` sets
-  `[profile.dev] debug = "line-tables-only"` (`lang-rust-packaging`). When the repository
-  cannot change its manifest, set `CARGO_PROFILE_DEV_DEBUG` and `CARGO_PROFILE_TEST_DEBUG`
-  to `line-tables-only` in the workflow `env:`. Measured: full debug info made test
-  binaries about 450 MB each and one job wrote 64-80 GB of `target/debug`, enough for a
-  few parallel jobs to fill a runner disk; line tables cut binaries 3-5x. A developer who
-  needs locals in a debugger sets `CARGO_PROFILE_DEV_DEBUG=true` locally. The value needs
-  Cargo 1.71 or newer; for an older pinned Cargo, use `1` (limited debug info) in both places.
+- Build dev and test with no debug info in CI: set `CARGO_PROFILE_DEV_DEBUG=0` and
+  `CARGO_PROFILE_TEST_DEBUG=0` in the workflow `env:`. Binaries are smaller and links
+  faster than with line tables. A panic message still names its file and line, because
+  that comes from the panic location, not from debug info; only backtrace frames lose
+  them. A job that needs a symbolised backtrace (crash triage) overrides both with
+  `line-tables-only`. The gh-runner-pool runners already default both to `0`; set them in
+  the workflow anyway, so hosted runners match. The workspace `[profile.dev] debug =
+  "line-tables-only"` (`lang-rust-packaging`) stays the local default; the env vars
+  override it in CI. Measured: full debug info made test binaries about 450 MB each and
+  one job wrote 64-80 GB of `target/debug`, enough for a few parallel jobs to fill a
+  runner disk; line tables cut binaries 3-5x. `line-tables-only` needs Cargo 1.71 or
+  newer; for an older pinned Cargo, use `1` (limited debug info).
 - Use the toolchain declared by `rust-toolchain.toml` or the package `rust-version`; set
   `>=1.90` only when a dependency or project capability requires Rust 1.90. Set
   `linker = "rust-lld.exe"` for Windows in `.cargo/config.toml`.

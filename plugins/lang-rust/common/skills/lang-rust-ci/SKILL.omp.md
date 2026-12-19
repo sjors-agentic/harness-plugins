@@ -5,5 +5,5 @@ description: Rust-specific CI workflow configuration, cache and testing policy.
 # Rust CI
 
 Use the project toolchain and committed lockfile in CI. Run formatting, clippy, tests, and
-configured dependency checks in separate named steps. Use `--locked` for Cargo commands. Build dev and test with `debug = "line-tables-only"` (`[profile.dev]`, or `CARGO_PROFILE_DEV_DEBUG` and `CARGO_PROFILE_TEST_DEBUG` when the manifest is fixed): full debug info filled runner disks. On Cargo before 1.71, use `1` instead. Follow
+configured dependency checks in separate named steps. Use `--locked` for Cargo commands. In CI, build dev and test with no debug info: set `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0` in the workflow `env:` (smaller binaries, faster links; panic messages keep file and line, only backtrace frames lose them). A job that needs a symbolised backtrace overrides both with `line-tables-only` (`1` before Cargo 1.71). Local builds keep `[profile.dev] debug = "line-tables-only"`. Follow
 the project's policy for compiler caches; keep build output repository-scoped or worktree-local.

@@ -25,6 +25,13 @@ directory with `Cargo.toml`):
 Run them in that order and stop at the first failure you need to fix. In a
 workspace, add `--workspace` to clippy and test, or `-p <crate>` to narrow them.
 
+Agents may run `cargo test`, and `cargo build` when it is needed; `cargo check` is enough
+for quick feedback. Those builds must use `line-tables-only` debug info, never full debug
+info. The workspace `[profile.dev] debug = "line-tables-only"` covers it (test inherits
+dev). When the `Cargo.toml` lacks it, prefix the command with
+`CARGO_PROFILE_DEV_DEBUG=line-tables-only CARGO_PROFILE_TEST_DEBUG=line-tables-only`
+(or `1` before Cargo 1.71) and suggest the profile to the repository owner.
+
 Use `cargo-nextest` when the repository is configured for it. Otherwise run the
 repository's configured test runner (usually `cargo test`). Nextest provides
 process-per-test isolation, parallelism, retries that mark flaky tests, partitioning,
