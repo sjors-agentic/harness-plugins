@@ -414,13 +414,13 @@ gates to cover the lanes, list this extension for every child in pi's
 
 | OpenCode | pi |
 | --- | --- |
-| `autopilot_status`, `autopilot_log`, `autopilot_merge`, `autopilot_export_review` | Ported with the same names and input schemas. |
+| `autopilot_status`, `autopilot_log` | Ported with the same names and input schemas. |
+| `autopilot_merge`, `autopilot_export_review` | Not registered on pi. Land with `delivery_land` and `expectHeadSha`. |
 | `autopilot_review` and `--allow self-review` | Not ported. See below. |
 | `/autopilot [scope] [flags] \| resume \| review \| stop` | Ported. The command sends its prompt as a user message. |
 | `question` and `parley_*` denied while armed | Ported as a `tool_call` block, for the lead and for each child that loads the extension. |
 | Every permission `ask` denied and journaled | pi has no permission rules. A dialog that another extension opens while a run is armed is journaled as a blocker. The plugin cannot answer or close it. |
 | `external_directory` allowed for lane worktrees and the review export | Not needed: pi has no directory permission. |
-| `autopilot_merge` checked by the permission hook | The plugin decides as the hook decides an `ask`. In a running run, `--allow merge` allows the merge, and without it the merge is denied and journaled. Outside a run, the user confirms in a dialog. A session that cannot show one is refused. |
 | No OpenCode counterpart: `delivery_land`'s merge dialog | `delivery_land` asks a running run on the pi process's event bus before it opens the dialog. The run allows the merge only when the user typed `--allow merge` on the `/autopilot` command line in this session's terminal UI. The grant is held in memory, never read from a file. It allows only while the run is running and within its budget. It allows only a land that names one full head and needs an approval and green checks for it. Any other land in a run is denied without a dialog and journaled. A resumed run, or a merge grant given only in the setup answers, does not cover it. |
 | Re-prompt after a turn that ends in a question | Ported on `agent_settled`, as a plugin message that starts a turn. A turn the user aborted is not re-prompted. |
 | Notice after compaction | Ported on `session_compact`, delivered after the current turn. |
