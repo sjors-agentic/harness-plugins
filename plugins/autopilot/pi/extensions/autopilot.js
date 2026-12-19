@@ -5138,16 +5138,6 @@ var MERGE_INPUT = {
     sha: { type: "string", description: "the full 40-digit head commit that was reviewed" }
   }
 };
-var EXPORT_REVIEW_INPUT = {
-  type: "object",
-  additionalProperties: false,
-  required: ["pr", "base", "head"],
-  properties: {
-    pr: { type: ["integer", "string"], description: "PR number the round belongs to; keys the stored manifest hash" },
-    base: { type: "string", description: "the revision the round is reviewed against, such as main or a SHA" },
-    head: { type: "string", description: "the revision under review, such as a branch or a SHA" }
-  }
-};
 
 // plugins/autopilot/pi-src/storage.ts
 import { randomUUID as randomUUID6 } from "crypto";
@@ -5418,26 +5408,6 @@ function setupAutopilotPi(pi, deps = {}) {
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       track(ctx);
       return result(await pilot.log(sessionOf(ctx), params));
-    }
-  });
-  pi.registerTool({
-    name: "autopilot_merge",
-    label: "Autopilot merge",
-    description: MERGE_DESCRIPTION,
-    parameters: MERGE_INPUT,
-    async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
-      track(ctx);
-      return result(await pilot.merge(sessionOf(ctx), params));
-    }
-  });
-  pi.registerTool({
-    name: "autopilot_export_review",
-    label: "Autopilot export review",
-    description: EXPORT_REVIEW_DESCRIPTION,
-    parameters: EXPORT_REVIEW_INPUT,
-    async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
-      track(ctx);
-      return result(await pilot.exportReview(sessionOf(ctx), params));
     }
   });
   return pilot;

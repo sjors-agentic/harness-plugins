@@ -18,13 +18,7 @@ import { LOG_INPUT_SCHEMA } from "../shared/journal.ts"
 import { isAskTool } from "../shared/policy.ts"
 import {
   COMMAND_DESCRIPTION,
-  EXPORT_REVIEW_DESCRIPTION,
-  EXPORT_REVIEW_INPUT,
-  type ExportReviewInput,
   LOG_DESCRIPTION,
-  MERGE_DESCRIPTION,
-  MERGE_INPUT,
-  type MergeInput,
   STATUS_INPUT,
   type StatusInput,
   TIMER_STATUS_DESCRIPTION,
@@ -263,26 +257,6 @@ export function setupAutopilotPi(pi: ExtensionAPI, deps: AutopilotPiDeps = {}): 
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       track(ctx)
       return result(await pilot.log(sessionOf(ctx), params))
-    },
-  })
-  pi.registerTool({
-    name: "autopilot_merge",
-    label: "Autopilot merge",
-    description: MERGE_DESCRIPTION,
-    parameters: MERGE_INPUT,
-    async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
-      track(ctx)
-      return result(await pilot.merge(sessionOf(ctx), params as MergeInput))
-    },
-  })
-  pi.registerTool({
-    name: "autopilot_export_review",
-    label: "Autopilot export review",
-    description: EXPORT_REVIEW_DESCRIPTION,
-    parameters: EXPORT_REVIEW_INPUT,
-    async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
-      track(ctx)
-      return result(await pilot.exportReview(sessionOf(ctx), params as ExportReviewInput))
     },
   })
   return pilot
