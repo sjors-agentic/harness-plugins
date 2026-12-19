@@ -10,7 +10,7 @@
 ## Tooling
 
 - Tooling comes from `@srobroek/harness-kit`, pinned exactly in `package.json` and configured by `harness-kit.json`. Do not copy its scripts into this repository. `scripts/` holds what is specific to these plugins: bundling, agent composition and translation, and content checks.
-- The package version and the workflow tags (`srobroek/harness-kit/.github/workflows/*.yml@vX.Y.Z`) are the same version. Bump them together, run `bun run build`, and commit as `chore(deps): bump @srobroek/harness-kit to X.Y.Z`.
+- The package version and the workflow tags (`sjors-agentic/harness-kit/.github/workflows/*.yml@vX.Y.Z`) are the same version. Bump them together, run `bun run build`, and commit as `chore(deps): bump @srobroek/harness-kit to X.Y.Z`.
 - `bun` and `just` must be on `PATH`. `mise install` installs both at the versions in `.mise.toml`. Run `harness-kit` through `bunx harness-kit` or the `package.json` scripts.
 - Stack, toolchain versions, layout and CI: [docs/engineering.md](docs/engineering.md).
 
