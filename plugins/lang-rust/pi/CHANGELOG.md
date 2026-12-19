@@ -1,3 +1,9 @@
+## lang-rust [0.16.0](https://github.com/sjors-agentic/harness-plugins/compare/lang-rust--v0.15.0...lang-rust--v0.16.0) (2026-12-19)
+
+### Features
+
+* **lang-rust:** build CI without debug info, agent builds with line tables ([a980626](https://github.com/sjors-agentic/harness-plugins/commit/a98062605852f49127ea6f507b170c29f5967f86))
+
 ## lang-rust [0.15.0](https://github.com/sjors-agentic/harness-plugins/compare/lang-rust--v0.14.0...lang-rust--v0.15.0) (2026-12-19)
 
 ### Features
