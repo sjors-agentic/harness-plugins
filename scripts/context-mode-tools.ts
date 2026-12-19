@@ -9,7 +9,7 @@ import path from "node:path"
 
 export type ContextModeTools = { version: string; tools: string[]; source: "installed" | "fixture" }
 
-const ROOT = path.join(import.meta.dir, "..", "..", "..")
+const ROOT = path.join(import.meta.dir, "..")
 const FIXTURE = path.join(import.meta.dir, "fixtures", "context-mode-tools.json")
 
 /** The names in the `TOOL_ORDER` list of context-mode's pi bundle; throws when the bundle has none. */

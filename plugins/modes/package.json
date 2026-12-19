@@ -17,9 +17,6 @@
     "entries": {
       "index": "index"
     },
-    "piEntries": {
-      "modes": "modes"
-    },
     "companions": [
       {
         "package": "pi-subagents",
@@ -38,7 +35,7 @@
       },
       {
         "package": "context-mode",
-        "for": "the indexing and search tools of the mode agents; the guard refuses its code-running tools",
+        "for": "the indexing and search tools of the mode agents",
         "required": true
       }
     ]

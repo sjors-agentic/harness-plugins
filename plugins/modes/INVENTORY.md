@@ -11,5 +11,5 @@ Debug, refactor and concept agents with plan-style mode reminders: root-cause di
 | rules | - | - | - |
 | hooks | - | - | - |
 | tools | - | - | - |
-| extensions | index | modes | modes |
+| extensions | index | - | - |
 | mcp | - | - | - |

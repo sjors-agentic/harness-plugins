@@ -16,8 +16,7 @@
     "LICENSE",
     "README.md",
     "_kit",
-    "agents",
-    "extensions"
+    "agents"
   ],
   "publishConfig": {
     "access": "public",
@@ -45,7 +44,6 @@
   },
   "pi": {
     "extensions": [
-      "./extensions/modes.js",
       "./_kit/prereqs.ts"
     ],
     "subagents": {
