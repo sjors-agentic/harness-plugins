@@ -27,7 +27,7 @@ jobs:
       # bun and just at the versions in .mise.toml.
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.11
+          version: 2026.12.12
           # Only pushes to main write the cache; pull request and dispatched runs restore it.
           cache_save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - run: just install
