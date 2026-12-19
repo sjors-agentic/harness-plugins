@@ -45,8 +45,10 @@ Detect a tool, recommend its install command (`cargo binstall`, `cargo install -
 For cognitive complexity, use Lizard after checking scores on representative files, or SonarQube;
 do not gate on Clippy `cognitive_complexity`.
 
+Agent builds (`cargo test`, `cargo build` when needed) must use `line-tables-only` debug info, never full debug info: `[profile.dev]` sets it (test inherits dev); when `Cargo.toml` lacks it, or the effective dev or test setting is anything else (an inherited `CARGO_PROFILE_*_DEBUG` variable, a `[profile.test]` table), set `CARGO_PROFILE_DEV_DEBUG` and `CARGO_PROFILE_TEST_DEBUG` to `line-tables-only` in the command's env and suggest the profile to the owner. Before Cargo 1.71, use `1` (limited debug info).
+
 After an edit spanning files or changing a signature, run `cargo check --all-targets` (add
-`--workspace` in a workspace) or the project's script or task. CI runs the same steps with
+`--workspace` in a workspace), unless you already ran `cargo test` or `cargo build` after it, or the project's script or task. CI runs the same steps with
 `--locked`; workflow settings are in `lang-rust-ci`.
 
 A missing `Cargo.toml` or `cargo` means the check did not run. Report it as not run, never as a

@@ -25,6 +25,16 @@ directory with `Cargo.toml`):
 Run them in that order and stop at the first failure you need to fix. In a
 workspace, add `--workspace` to clippy and test, or `-p <crate>` to narrow them.
 
+Agents may run `cargo test`, and `cargo build` when it is needed; `cargo check` is enough
+for quick feedback. Those builds must use `line-tables-only` debug info, never full debug
+info. The workspace `[profile.dev] debug = "line-tables-only"` covers it (test inherits
+dev). When the `Cargo.toml` lacks it, or the effective dev or test setting is anything
+else (an inherited `CARGO_PROFILE_*_DEBUG` variable, a `[profile.test]` table), prefix the
+command with
+`CARGO_PROFILE_DEV_DEBUG=line-tables-only CARGO_PROFILE_TEST_DEBUG=line-tables-only`
+and suggest the profile to the repository owner. Before Cargo 1.71, which lacks
+`line-tables-only`, use `1` (limited debug info) instead.
+
 Use `cargo-nextest` when the repository is configured for it. Otherwise run the
 repository's configured test runner (usually `cargo test`). Nextest provides
 process-per-test isolation, parallelism, retries that mark flaky tests, partitioning,
@@ -55,8 +65,9 @@ representative files, or SonarQube Cloud or Server; do not gate on Clippy
 `cognitive_complexity`, which is not Sonar-equivalent and skips tests and macros.
 
 After an edit that spans files or changes a signature, run `cargo check --all-targets`
-(add `--workspace` in a workspace) once before handing back, or the project's own
-script or `just`/`make` target for it when it has one.
+(add `--workspace` in a workspace), or the project's own script or `just`/`make` target
+for it when it has one, once before handing back. Skip it when you ran `cargo test` or
+`cargo build` after the edit.
 
 CI runs the same steps with `--locked`; the Rust-specific workflow settings are in
 `lang-rust-ci`.
