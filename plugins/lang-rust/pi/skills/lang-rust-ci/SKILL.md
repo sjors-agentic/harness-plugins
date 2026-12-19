@@ -22,7 +22,8 @@ This skill is what is specific to Rust.
   to `line-tables-only` in the workflow `env:`. Measured: full debug info made test
   binaries about 450 MB each and one job wrote 64-80 GB of `target/debug`, enough for a
   few parallel jobs to fill a runner disk; line tables cut binaries 3-5x. A developer who
-  needs locals in a debugger sets `CARGO_PROFILE_DEV_DEBUG=true` locally.
+  needs locals in a debugger sets `CARGO_PROFILE_DEV_DEBUG=true` locally. The value needs
+  Cargo 1.71 or newer; for an older pinned Cargo, use `1` (limited debug info) in both places.
 - Use the toolchain declared by `rust-toolchain.toml` or the package `rust-version`; set
   `>=1.90` only when a dependency or project capability requires Rust 1.90. Set
   `linker = "rust-lld.exe"` for Windows in `.cargo/config.toml`.

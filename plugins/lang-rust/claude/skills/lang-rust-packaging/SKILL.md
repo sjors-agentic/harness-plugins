@@ -71,7 +71,8 @@ workspace = true
   64-80 GB of `target/debug`; line tables cut test binaries 3-5x and keep file:line in
   backtraces and panics. A developer who needs locals in a debugger sets
   `CARGO_PROFILE_DEV_DEBUG=true` or overrides the profile in their own
-  `.cargo/config.toml`. Leave `[profile.release]` alone.
+  `.cargo/config.toml`. Leave `[profile.release]` alone. The value needs Cargo 1.71 or
+  newer; a repository pinned to an older Cargo uses `debug = 1` (limited debug info).
 - Workspace lints belong in `[workspace.lints]`; members inherit them with
   `[lints] workspace = true`. A lint group needs `priority = -1` so individual lints
   can override it.
